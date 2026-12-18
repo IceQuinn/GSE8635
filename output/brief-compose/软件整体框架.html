@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>软件整体框架</title>
+<style>
+  @page { margin: 2.2cm 2.0cm; }
+</style>
+</head>
+<body>
+
+<h1 style="font-family:黑体,SimHei; font-size:20pt; font-weight:bold; text-align:center; margin:0 0 6pt 0;">微电网瞬时潮流平抑及系统稳定控制装置</h1>
+<p style="font-family:黑体,SimHei; font-size:15pt; font-weight:bold; text-align:center; color:#1F3864; margin:0 0 4pt 0;">软件整体框架（精简版）</p>
+<p style="font-family:宋体,SimSun; font-size:10.5pt; text-align:center; color:#666666; margin:0 0 18pt 0;">依据《技术说明书 Ver1.0》及《防逆流装置原理图评审》整理　|　2026-12</p>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 10pt 0;">本装置属于典型的微机保护类嵌入式软件。软件的核心目标是保证“采样 → 判据 → 出口”链路的确定性与可验证性，建议采用<b>分层解耦 + 确定性调度</b>架构，而非通用业务系统框架。</p>
+
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">一、总体架构</h2>
+
+<table style="width:100%; border-collapse:collapse; font-family:宋体,SimSun; font-size:11pt;" cellspacing="0" cellpadding="0">
+  <tr>
+    <th style="width:15%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:6pt 8pt; text-align:left; font-family:黑体,SimHei; font-size:11pt;">层级</th>
+    <th style="width:52%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:6pt 8pt; text-align:left; font-family:黑体,SimHei; font-size:11pt;">主要模块</th>
+    <th style="width:33%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:6pt 8pt; text-align:left; font-family:黑体,SimHei; font-size:11pt;">边界约束</th>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">应用层</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">逆功率保护 I/II 段、功率恢复合闸 I/II 段、轮次控制状态机、面板指示与自检</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">只表达保护策略，不直接操作寄存器</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">服务层</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">测量计算（有效值、功率、频率、相位）、定值管理（72 项 + 默认值 + CRC）、Modbus RTU 从站、记录存储（动作、故障、SOE）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">与硬件无关，可脱离目标板做单元测试</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">驱动层</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">同步采样（ADC + DMA + 定时器触发）、开关量（DI 去抖、DO 驱动）、非易失存储、串口与看门狗</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">向上提供稳定接口，屏蔽芯片差异</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">硬件层</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">6 路 ADC、DI×12、DO×16、RS485、指示灯、非易失存储</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:6pt 8pt; vertical-align:top;">通道映射与校准系数可配置</td>
+  </tr>
+</table>
+
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">二、实时链路与调度</h2>
+
+<ul style="margin:4pt 0 8pt 0; padding-left:18pt;">
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">唯一硬实时边界：6 路 ADC 同步采样 → 采样中断 → 功率计算 → 保护判据 → 轮次矩阵 → DO 出口。技术指标“延时 0s 误差 ≤35ms、>20ms 时 &lt;30ms”即该链路的总抖动上限。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">采样率按每周波 N 点整定（24/32/64 点对应 50Hz 下 833/625/312.5µs，视 ADC 选型确定）；采样中断只做数据搬运与打标，DFT 与功率积分放到紧邻的高优先级任务中。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">保护逻辑按固定节拍（如 5ms 或半周波）执行；通信、记录、指示灯置于低优先级，任何情况下不阻塞保护。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">方案取舍：裸机（采样中断 + 1ms SysTick + 主循环时间片）确定性与可测试性最好；RTOS 便于并发通信与协议栈，但引入调度不确定性。若采用 Cortex-M 级 MCU 且只需 Modbus RTU，倾向裸机方案。</li>
+</ul>
+
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">三、保护逻辑模型</h2>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 6pt 0;">四个保护实例共用同一套状态机骨架：逆功率 I/II 段、功率恢复合闸 I/II 段。</p>
+
+<ul style="margin:4pt 0 8pt 0; padding-left:18pt;">
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>状态机：</b>投退 → 判据（方向 + 连续 N 拍防抖）→ 启动 → 逐轮延时（默认跳闸 0.1s、合闸 60s）→ 轮次推进 → 输出矩阵。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>轮次矩阵：</b>范围 0~256，按 8 位位掩码处理（默认 1/2/4/…/128 为逐路展开）；合闸矩阵默认全为 1，需确认是笔误还是“逆序推轮”。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>显式定义：</b>轮次推进与回退、两段同时动作的优先级、跳闸/合闸互锁、手动与自动复归、定值修改的生效时机。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>定值与自检：</b>测量系数与定值分离；上电自检定值 CRC，异常时回退默认值并告警。</li>
+</ul>
+
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">四、待确认事项</h2>
+
+<ol style="margin:4pt 0 8pt 0; padding-left:18pt;">
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">6 路 ADC 的映射：对应 3 路电压 + 3 路电流，还是 6 路电流（说明书 3.1 中“3 路 5A”列了 6 个通道名），与评审文档“ADC6 路同时采样”直接相关。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">轮次延时的计时起点，以及各轮为串行递进还是并行计时。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">功率方向定义与并网点 CT 极性约定，决定逆功率判据符号。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">平台参数：MCU 型号与主频、ADC 位数与同步方式、NVM 介质、RTC、Modbus 寄存器点表、遥控与保护出口的优先级/闭锁。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">记录深度与掉电保存方式、出厂校准流程。</li>
+</ol>
+
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">五、实施顺序</h2>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 4pt 0;">定值字典与通信点表冻结 → 采样与测量验证（精度 1%）→ 保护判据与轮次状态机（台架注入逆功率）→ 互锁、复归与异常场景 → 通信与记录 → 型式试验对照（定值误差 ≤3%、延时误差 ≤35ms）。先把测量与保护链路的确定性跑通，HMI、通信、记录后置。</p>
+
+</body>
+</html>

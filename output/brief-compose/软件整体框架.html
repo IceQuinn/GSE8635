@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>软件整体框架</title>
+<title>软件整体框架 V1.0_20261221</title>
 <style>
   @page { margin: 2.2cm 2.0cm; }
 </style>
@@ -11,7 +11,8 @@
 
 <h1 style="font-family:黑体,SimHei; font-size:20pt; font-weight:bold; text-align:center; margin:0 0 6pt 0;">微电网瞬时潮流平抑及系统稳定控制装置</h1>
 <p style="font-family:黑体,SimHei; font-size:15pt; font-weight:bold; text-align:center; color:#1F3864; margin:0 0 4pt 0;">软件整体框架（精简版）</p>
-<p style="font-family:宋体,SimSun; font-size:10.5pt; text-align:center; color:#666666; margin:0 0 18pt 0;">依据《技术说明书 Ver1.0》及《防逆流装置原理图评审》整理　|　2026-12</p>
+<p style="font-family:宋体,SimSun; font-size:10.5pt; text-align:center; color:#666666; margin:0 0 4pt 0;">版本 V1.0_20261221　|　日期 2026-12-21</p>
+<p style="font-family:宋体,SimSun; font-size:10.5pt; text-align:center; color:#666666; margin:0 0 18pt 0;">依据《技术说明书 Ver1.0》及《防逆流装置原理图评审》整理</p>
 
 <p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 10pt 0;">本装置属于典型的微机保护类嵌入式软件。软件的核心目标是保证“采样 → 判据 → 出口”链路的确定性与可验证性，建议采用<b>分层解耦 + 确定性调度</b>架构，而非通用业务系统框架。</p>
 
@@ -59,7 +60,9 @@
 <p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 6pt 0;">四个保护实例共用同一套状态机骨架：逆功率 I/II 段、功率恢复合闸 I/II 段。</p>
 
 <ul style="margin:4pt 0 8pt 0; padding-left:18pt;">
-  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>状态机：</b>投退 → 判据（方向 + 连续 N 拍防抖）→ 启动 → 逐轮延时（默认跳闸 0.1s、合闸 60s）→ 轮次推进 → 输出矩阵。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>状态机：</b>待机（轮次计数器 = 0）→ 判据启动（连续 N 拍满足）→ 轮1 计时 → 执行该轮矩阵 → 判据仍满足则轮2 → … → 轮8 用尽。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>计时起点：</b>采用串行递进——轮 k 到点执行完毕后启动轮 k+1 计时（总动作时间 = D1 + D2 + … + Dn）；D1 从判据启动时刻还是首拍满足时刻起算待确认。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>判据返回与归零：</b>判据由满足变为不满足时，撤销本事件已动作的输出，轮次计数器归零，回待机；8 轮用尽（事件结束）同样归零，下次判据满足从轮1 重新开始。</li>
   <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>轮次矩阵：</b>范围 0~256，按 8 位位掩码处理（默认 1/2/4/…/128 为逐路展开）；合闸矩阵默认全为 1，需确认是笔误还是“逆序推轮”。</li>
   <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>显式定义：</b>轮次推进与回退、两段同时动作的优先级、跳闸/合闸互锁、手动与自动复归、定值修改的生效时机。</li>
   <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;"><b>定值与自检：</b>测量系数与定值分离；上电自检定值 CRC，异常时回退默认值并告警。</li>
@@ -69,15 +72,208 @@
 
 <ol style="margin:4pt 0 8pt 0; padding-left:18pt;">
   <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">6 路 ADC 的映射：对应 3 路电压 + 3 路电流，还是 6 路电流（说明书 3.1 中“3 路 5A”列了 6 个通道名），与评审文档“ADC6 路同时采样”直接相关。</li>
-  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">轮次延时的计时起点，以及各轮为串行递进还是并行计时。</li>
-  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">功率方向定义与并网点 CT 极性约定，决定逆功率判据符号。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">D1 的计时起点（判据启动时刻还是首拍满足时刻）；两段矩阵位重叠、或跳闸与合闸矩阵撞到同一路开关时的互锁与优先级。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">功率方向定义与并网点 CT 极性约定（P 正/负方向）；恢复判据取“正向功率 &gt; 恢复定值”还是“逆流绝对值 &lt; 回差门槛”，以及恢复门槛相对逆功率门槛的大小关系。</li>
   <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">平台参数：MCU 型号与主频、ADC 位数与同步方式、NVM 介质、RTC、Modbus 寄存器点表、遥控与保护出口的优先级/闭锁。</li>
   <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:4pt 0;">记录深度与掉电保存方式、出厂校准流程。</li>
 </ol>
 
-<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">五、实施顺序</h2>
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">五、保护动作示例（功率带正负号）</h2>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 4pt 0;"><b>符号约定：</b>以光伏向负载/母线供电为正方向，逆流（光伏向储能/PCS 倒送）为负。逆功率判据为 P 为负且 |P| &gt; 逆功率定值；功率恢复判据为 P &gt; 0 且 P &gt; 恢复合闸定值。</p>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:8pt 0 4pt 0;"><b>示例整定</b>（示例值，非说明书默认值；开关 Q1~Q8 对应 DO1~DO8）：</p>
+
+<table style="width:100%; border-collapse:collapse; font-family:宋体,SimSun; font-size:10.5pt;" cellspacing="0" cellpadding="0">
+  <tr>
+    <th style="width:22%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">段</th>
+    <th style="width:24%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">定值</th>
+    <th style="width:18%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">每轮延时</th>
+    <th style="width:36%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">轮次矩阵（轮1~轮4）</th>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">逆功率 I 段</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">P &lt; −100W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">0.1s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">1/2/4/8，逐轮切 Q1~Q4（轮5~8 为 0）</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">逆功率 II 段</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">P &lt; −300W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">0.2s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">16/32/64/128，逐轮切 Q5~Q8（轮5~8 为 0）</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">功率恢复 I 段</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">P &gt; +50W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">60s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">1/2/4/8，逐轮合 Q1~Q4（轮5~8 为 0）</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">功率恢复 II 段</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">P &gt; +150W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">90s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:5pt 6pt;">16/32/64/128，逐轮合 Q5~Q8（轮5~8 为 0）</td>
+  </tr>
+</table>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:10pt 0 4pt 0;"><b>阶段一：逆流（−500W）→ 两段逐轮切 Q1~Q8</b></p>
+
+<table style="width:100%; border-collapse:collapse; font-family:宋体,SimSun; font-size:10.5pt;" cellspacing="0" cellpadding="0">
+  <tr>
+    <th style="width:16%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">时刻</th>
+    <th style="width:13%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">功率 P</th>
+    <th style="width:44%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">动作</th>
+    <th style="width:27%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">开关状态</th>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">I 段（500&gt;100）、II 段（500&gt;300）同时启动</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">全合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0+0.1s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">I 轮1 切 Q1（矩阵 1）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1 分</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0+0.2s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">I 轮2 切 Q2（2）；II 轮1 切 Q5（16）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1、Q2、Q5 分</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0+0.3s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">I 轮3 切 Q3（4）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q3、Q5 分</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0+0.4s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">I 轮4 切 Q4（8）；II 轮2 切 Q6（32）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q4、Q5、Q6 分</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0+0.6s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">II 轮3 切 Q7（64）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q4、Q5~Q7 分</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">t0+0.8s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−500W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">II 轮4 切 Q8（128）；两段事件结束、轮次归零</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q8 全分</td>
+  </tr>
+</table>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 4pt 0;">两段并行、互不阻塞；同一个 ts 时刻可能有来自两段的两个动作。</p>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:10pt 0 4pt 0;"><b>阶段二：功率恢复（由负转正）→ 两段逐轮合 Q1~Q8</b></p>
+
+<table style="width:100%; border-collapse:collapse; font-family:宋体,SimSun; font-size:10.5pt;" cellspacing="0" cellpadding="0">
+  <tr>
+    <th style="width:16%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">时刻</th>
+    <th style="width:13%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">功率 P</th>
+    <th style="width:44%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">判据与动作</th>
+    <th style="width:27%; border:0.5pt solid #9DB2CE; background:#EAF0F8; padding:5pt 6pt; text-align:left; font-family:黑体,SimHei; font-size:10.5pt;">开关状态</th>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T0</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−60W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">|−60| &lt; 100，逆功率不满足；P 为负，恢复不满足 → 不启动</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">全分，等待</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T0+10s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">−20W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">仍为逆流，不满足恢复</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">全分，等待</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T0+20s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">0W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">方向切换点，0 不大于 +50，不满足</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">全分，等待</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T1</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+60W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 I 段 +60 &gt; +50 满足，启动；II 段 60 &lt; 150 不启动</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">全分（开始 60s 计时）</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T1+60s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+60W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 I 轮1 合 Q1（1）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T1+120s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+60W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 I 轮2 合 Q2（2）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1、Q2 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T1+180s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+60W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 I 轮3 合 Q3（4）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q3 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T1+240s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+60W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 I 轮4 合 Q4（8），I 段 4 轮走完</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q4 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T2</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+200W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">负载带上后功率上升：恢复 II 段 +200 &gt; +150 满足，启动</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q4 合（开始 90s 计时）</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T2+90s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+200W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 II 轮1 合 Q5（16）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q5 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T2+180s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+200W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 II 轮2 合 Q6（32）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q6 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T2+270s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+200W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 II 轮3 合 Q7（64）</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q7 合</td>
+  </tr>
+  <tr>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">T2+360s</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">+200W</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">恢复 II 轮4 合 Q8（128），II 段事件结束</td>
+    <td style="border:0.5pt solid #C5D0DE; padding:4pt 6pt;">Q1~Q8 全合</td>
+  </tr>
+</table>
+
+<p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:8pt 0 4pt 0;"><b>说明：</b></p>
+<ul style="margin:2pt 0 8pt 0; padding-left:18pt;">
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:3pt 0;">负功率不等于恢复：T0 的 −60W 仍是逆流（P 为负），不满足恢复判据，Q1~Q4 保持分位等待，直到 T1 转正到 +60W 才启动。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:3pt 0;">中途返回示例：逆流阶段 P 降到 −80W 时 I 段判据返回，撤销已切开关并归零（−80 未超 100，不会继续切）；恢复阶段 P 由 +200W 跌到 +120W 时 II 段返回撤销 Q5、Q6，I 段（+120 &gt; +50）保持不动；若跌到 −30W，则恢复 I 段也返回撤销 Q1~Q4。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:3pt 0;">恢复门槛低于逆功率门槛（如 I 段 50W &lt; 100W）形成滞环，配合 60s 延时避免临界反复投切；示例中 II 段 150W &lt; 300W 同理。</li>
+  <li style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:3pt 0;">以上为示例值；说明书出厂默认四段均“退出”、定值 100W（跳闸延时 0.1s、合闸延时 60s），且合闸矩阵默认全为 1，现场须按实际整定并确认该默认值。</li>
+</ul>
+
+<h2 style="font-family:黑体,SimHei; font-size:14pt; font-weight:bold; color:#1F3864; border-bottom:1pt solid #1F3864; padding-bottom:2pt; margin:16pt 0 8pt 0;">六、实施顺序</h2>
 
 <p style="font-family:宋体,SimSun; font-size:12pt; line-height:1.75; margin:6pt 0 4pt 0;">定值字典与通信点表冻结 → 采样与测量验证（精度 1%）→ 保护判据与轮次状态机（台架注入逆功率）→ 互锁、复归与异常场景 → 通信与记录 → 型式试验对照（定值误差 ≤3%、延时误差 ≤35ms）。先把测量与保护链路的确定性跑通，HMI、通信、记录后置。</p>
+
+<p style="font-family:宋体,SimSun; font-size:10.5pt; text-align:right; color:#666666; margin:18pt 0 0 0;">版本 V1.0_20261221　2026-12-21</p>
 
 </body>
 </html>

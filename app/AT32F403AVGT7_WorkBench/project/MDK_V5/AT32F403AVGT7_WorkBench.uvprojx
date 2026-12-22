@@ -407,6 +407,16 @@
               <FileType>1</FileType>
               <FilePath>..\src\wk_debug.c</FilePath>
             </File>
+            <File>
+              <FileName>wk_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\wk_adc.c</FilePath>
+            </File>
+            <File>
+              <FileName>wk_tmr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\wk_tmr.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -418,14 +428,9 @@
               <FilePath>..\..\libraries\drivers\src\at32f403a_407_crm.c</FilePath>
             </File>
             <File>
-              <FileName>at32f403a_407_debug.c</FileName>
+              <FileName>at32f403a_407_tmr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\libraries\drivers\src\at32f403a_407_debug.c</FilePath>
-            </File>
-            <File>
-              <FileName>at32f403a_407_flash.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\libraries\drivers\src\at32f403a_407_flash.c</FilePath>
+              <FilePath>..\..\libraries\drivers\src\at32f403a_407_tmr.c</FilePath>
             </File>
             <File>
               <FileName>at32f403a_407_gpio.c</FileName>
@@ -433,14 +438,29 @@
               <FilePath>..\..\libraries\drivers\src\at32f403a_407_gpio.c</FilePath>
             </File>
             <File>
+              <FileName>at32f403a_407_pwc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\libraries\drivers\src\at32f403a_407_pwc.c</FilePath>
+            </File>
+            <File>
+              <FileName>at32f403a_407_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\libraries\drivers\src\at32f403a_407_adc.c</FilePath>
+            </File>
+            <File>
+              <FileName>at32f403a_407_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\libraries\drivers\src\at32f403a_407_flash.c</FilePath>
+            </File>
+            <File>
               <FileName>at32f403a_407_misc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\libraries\drivers\src\at32f403a_407_misc.c</FilePath>
             </File>
             <File>
-              <FileName>at32f403a_407_pwc.c</FileName>
+              <FileName>at32f403a_407_debug.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\libraries\drivers\src\at32f403a_407_pwc.c</FilePath>
+              <FilePath>..\..\libraries\drivers\src\at32f403a_407_debug.c</FilePath>
             </File>
           </Files>
         </Group>

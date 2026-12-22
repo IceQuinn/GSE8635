@@ -4,3 +4,4 @@
 
 # Keil 编译输出目录
 objects/
+.workbuddy/

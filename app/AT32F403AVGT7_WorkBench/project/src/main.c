@@ -17,6 +17,7 @@
 #include "wk_adc.h"
 #include "wk_debug.h"
 #include "wk_tmr.h"
+#include "wk_dma.h"
 #include "wk_system.h"
 
 /* private includes ----------------------------------------------------------*/
@@ -31,8 +32,10 @@
 
 /* private define ------------------------------------------------------------*/
 /* add user code begin private define */
-#define ADC1_SAMPLE_NUM                  80U
+#define ADC1_ONEC_SAMPLE_NUM             2
 
+#define ADC_SAMPLE_CHANNAL               6
+#define ADC1_SAMPLE_NUM                  64
 /* add user code end private define */
 
 /* private macro -------------------------------------------------------------*/
@@ -42,14 +45,25 @@
 
 /* private variables ---------------------------------------------------------*/
 /* add user code begin private variables */
-static volatile uint16_t adc1_sample_buf[ADC1_SAMPLE_NUM] = {0};
-static volatile uint8_t adc1_sample_index = 0;
+uint16_t adc1_sample_buf[ADC_SAMPLE_CHANNAL][ADC1_SAMPLE_NUM] = {0};
+uint8_t adc1_sample_index = 0;
+
+uint16_t adc1_onec_sample_buf[ADC1_ONEC_SAMPLE_NUM] = {0};
 
 /* add user code end private variables */
 
 /* private function prototypes --------------------------------------------*/
 /* add user code begin function prototypes */
-
+void adc1_dma1_usr_cb(void)
+{
+  adc1_sample_buf[0][adc1_sample_index] = adc1_onec_sample_buf[0];
+  adc1_sample_buf[1][adc1_sample_index] = adc1_onec_sample_buf[1];
+  adc1_sample_index++;
+  if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+  {
+    adc1_sample_index = 0;
+  }
+}
 /* add user code end function prototypes */
 
 /* private user code ---------------------------------------------------------*/
@@ -88,8 +102,19 @@ int main(void)
   /* init adc1 function. */
   wk_adc1_init();
 
-  /* init tmr3 function. */
-  wk_tmr3_init();
+  /* init dma1 channel1 */
+  wk_dma1_channel1_init();
+  /* config dma channel transfer parameter */
+  /* user need to modify define values DMAx_CHANNELy_XXX_BASE_ADDR 
+     and DMAx_CHANNELy_BUFFER_SIZE in at32xxx_wk_config.h */
+  wk_dma_channel_config(DMA1_CHANNEL1, 
+                        (uint32_t)&ADC1->odt, 
+                        (uint32_t)adc1_onec_sample_buf, 
+                        ADC1_ONEC_SAMPLE_NUM);
+  dma_channel_enable(DMA1_CHANNEL1, TRUE);
+
+  /* init tmr1 function. */
+  wk_tmr1_init();
 
   /* add user code begin 2 */
 
@@ -104,22 +129,22 @@ int main(void)
     /* add user code begin 3 */
 
     /* wait for ordinary channel conversion end */
-    while(adc_flag_get(ADC1, ADC_CCE_FLAG) == RESET)
-    {
-    }
+//    while(adc_flag_get(ADC1, ADC_CCE_FLAG) == RESET)
+//    {
+//    }
 
-    /* clear conversion end flag */
-    adc_flag_clear(ADC1, ADC_CCE_FLAG);
+//    /* clear conversion end flag */
+//    adc_flag_clear(ADC1, ADC_CCE_FLAG);
 
-    /* read 12-bit right-aligned conversion result (0 ~ 4095) into ring buffer */
-    adc1_sample_buf[adc1_sample_index] = adc_ordinary_conversion_data_get(ADC1);
+//    /* read 12-bit right-aligned conversion result (0 ~ 4095) into ring buffer */
+//    adc1_sample_buf[adc1_sample_index] = adc_ordinary_conversion_data_get(ADC1);
 
-    /* advance ring buffer index, wrap around after ADC1_SAMPLE_NUM samples */
-    adc1_sample_index++;
-    if(adc1_sample_index >= ADC1_SAMPLE_NUM)
-    {
-      adc1_sample_index = 0;
-    }
+//    /* advance ring buffer index, wrap around after ADC1_SAMPLE_NUM samples */
+//    adc1_sample_index++;
+//    if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+//    {
+//      adc1_sample_index = 0;
+//    }
 
     /* add user code end 3 */
   }

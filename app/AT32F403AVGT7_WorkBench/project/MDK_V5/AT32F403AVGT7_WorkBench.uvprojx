@@ -413,14 +413,14 @@
               <FilePath>..\src\wk_adc.c</FilePath>
             </File>
             <File>
-              <FileName>wk_tmr.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\src\wk_tmr.c</FilePath>
-            </File>
-            <File>
               <FileName>wk_dma.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\src\wk_dma.c</FilePath>
+            </File>
+            <File>
+              <FileName>wk_tmr.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\src\wk_tmr.c</FilePath>
             </File>
           </Files>
         </Group>

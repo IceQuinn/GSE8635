@@ -12,6 +12,11 @@ Section Cross References
     main.o(i.main) refers to at32f403a_407_wk_config.o(i.wk_nvic_config) for wk_nvic_config
     main.o(i.main) refers to wk_system.o(i.wk_timebase_init) for wk_timebase_init
     main.o(i.main) refers to wk_adc.o(i.wk_adc1_init) for wk_adc1_init
+    main.o(i.main) refers to wk_adc.o(i.wk_adc2_init) for wk_adc2_init
+    main.o(i.main) refers to at32f403a_407_adc.o(i.adc_calibration_init) for adc_calibration_init
+    main.o(i.main) refers to at32f403a_407_adc.o(i.adc_calibration_init_status_get) for adc_calibration_init_status_get
+    main.o(i.main) refers to at32f403a_407_adc.o(i.adc_calibration_start) for adc_calibration_start
+    main.o(i.main) refers to at32f403a_407_adc.o(i.adc_calibration_status_get) for adc_calibration_status_get
     main.o(i.main) refers to wk_dma.o(i.wk_dma1_channel1_init) for wk_dma1_channel1_init
     main.o(i.main) refers to wk_dma.o(i.wk_dma_channel_config) for wk_dma_channel_config
     main.o(i.main) refers to at32f403a_407_dma.o(i.dma_channel_enable) for dma_channel_enable
@@ -56,10 +61,21 @@ Section Cross References
     wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_ordinary_part_mode_enable) for adc_ordinary_part_mode_enable
     wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_dma_mode_enable) for adc_dma_mode_enable
     wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_enable) for adc_enable
-    wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_calibration_init) for adc_calibration_init
-    wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_calibration_init_status_get) for adc_calibration_init_status_get
-    wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_calibration_start) for adc_calibration_start
-    wk_adc.o(i.wk_adc1_init) refers to at32f403a_407_adc.o(i.adc_calibration_status_get) for adc_calibration_status_get
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_gpio.o(i.gpio_default_para_init) for gpio_default_para_init
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_gpio.o(i.gpio_init) for gpio_init
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_reset) for adc_reset
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_crm.o(i.crm_adc_clock_div_set) for crm_adc_clock_div_set
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_base_default_para_init) for adc_base_default_para_init
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_base_config) for adc_base_config
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_ordinary_channel_set) for adc_ordinary_channel_set
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_ordinary_conversion_trigger_set) for adc_ordinary_conversion_trigger_set
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_ordinary_part_mode_enable) for adc_ordinary_part_mode_enable
+    wk_adc.o(i.wk_adc2_init) refers to at32f403a_407_adc.o(i.adc_enable) for adc_enable
+    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_reset) for dma_reset
+    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_default_para_init) for dma_default_para_init
+    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_init) for dma_init
+    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_flexible_config) for dma_flexible_config
+    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_interrupt_enable) for dma_interrupt_enable
     wk_tmr.o(i.wk_tmr1_init) refers to at32f403a_407_tmr.o(i.tmr_cnt_dir_set) for tmr_cnt_dir_set
     wk_tmr.o(i.wk_tmr1_init) refers to at32f403a_407_tmr.o(i.tmr_clock_source_div_set) for tmr_clock_source_div_set
     wk_tmr.o(i.wk_tmr1_init) refers to at32f403a_407_tmr.o(i.tmr_repetition_counter_set) for tmr_repetition_counter_set
@@ -68,11 +84,6 @@ Section Cross References
     wk_tmr.o(i.wk_tmr1_init) refers to at32f403a_407_tmr.o(i.tmr_sub_sync_mode_set) for tmr_sub_sync_mode_set
     wk_tmr.o(i.wk_tmr1_init) refers to at32f403a_407_tmr.o(i.tmr_primary_mode_select) for tmr_primary_mode_select
     wk_tmr.o(i.wk_tmr1_init) refers to at32f403a_407_tmr.o(i.tmr_counter_enable) for tmr_counter_enable
-    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_reset) for dma_reset
-    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_default_para_init) for dma_default_para_init
-    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_init) for dma_init
-    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_flexible_config) for dma_flexible_config
-    wk_dma.o(i.wk_dma1_channel1_init) refers to at32f403a_407_dma.o(i.dma_interrupt_enable) for dma_interrupt_enable
     at32f403a_407_crm.o(i.crm_clocks_freq_get) refers to at32f403a_407_crm.o(i.crm_sysclk_switch_status_get) for crm_sysclk_switch_status_get
     at32f403a_407_crm.o(i.crm_clocks_freq_get) refers to at32f403a_407_crm.o(.constdata) for sclk_ahb_div_table
     at32f403a_407_crm.o(i.crm_hext_stable_wait) refers to at32f403a_407_crm.o(i.crm_flag_get) for crm_flag_get
@@ -271,12 +282,12 @@ Removing Unused input sections from the image.
     Removing wk_adc.o(.rev16_text), (4 bytes).
     Removing wk_adc.o(.revsh_text), (4 bytes).
     Removing wk_adc.o(.rrx_text), (6 bytes).
-    Removing wk_tmr.o(.rev16_text), (4 bytes).
-    Removing wk_tmr.o(.revsh_text), (4 bytes).
-    Removing wk_tmr.o(.rrx_text), (6 bytes).
     Removing wk_dma.o(.rev16_text), (4 bytes).
     Removing wk_dma.o(.revsh_text), (4 bytes).
     Removing wk_dma.o(.rrx_text), (6 bytes).
+    Removing wk_tmr.o(.rev16_text), (4 bytes).
+    Removing wk_tmr.o(.revsh_text), (4 bytes).
+    Removing wk_tmr.o(.rrx_text), (6 bytes).
     Removing at32f403a_407_crm.o(.rev16_text), (4 bytes).
     Removing at32f403a_407_crm.o(.revsh_text), (4 bytes).
     Removing at32f403a_407_crm.o(.rrx_text), (6 bytes).
@@ -494,26 +505,26 @@ Image Symbol Table
     Symbol Name                              Value     Ov Type        Size  Object(Section)
 
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
-    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
+    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
     ../clib/angel/scatter.s                  0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
+    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_wrch.o ABSOLUTE
-    ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_exit.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
@@ -521,23 +532,23 @@ Image Symbol Table
     ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
     ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
     ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
     ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
     ../fplib/fpinit.s                        0x00000000   Number         0  fpinit.o ABSOLUTE
@@ -653,86 +664,87 @@ Image Symbol Table
     i.__NVIC_SetPriority                     0x080003d0   Section        0  at32f403a_407_wk_config.o(i.__NVIC_SetPriority)
     __NVIC_SetPriority                       0x080003d1   Thumb Code    32  at32f403a_407_wk_config.o(i.__NVIC_SetPriority)
     i.adc1_dma1_usr_cb                       0x080003f8   Section        0  main.o(i.adc1_dma1_usr_cb)
-    i.adc_base_config                        0x0800043c   Section        0  at32f403a_407_adc.o(i.adc_base_config)
-    i.adc_base_default_para_init             0x08000468   Section        0  at32f403a_407_adc.o(i.adc_base_default_para_init)
-    i.adc_calibration_init                   0x08000476   Section        0  at32f403a_407_adc.o(i.adc_calibration_init)
-    i.adc_calibration_init_status_get        0x08000482   Section        0  at32f403a_407_adc.o(i.adc_calibration_init_status_get)
-    i.adc_calibration_start                  0x08000494   Section        0  at32f403a_407_adc.o(i.adc_calibration_start)
-    i.adc_calibration_status_get             0x080004a0   Section        0  at32f403a_407_adc.o(i.adc_calibration_status_get)
-    i.adc_combine_mode_select                0x080004b4   Section        0  at32f403a_407_adc.o(i.adc_combine_mode_select)
-    i.adc_dma_mode_enable                    0x080004c8   Section        0  at32f403a_407_adc.o(i.adc_dma_mode_enable)
-    i.adc_enable                             0x080004d2   Section        0  at32f403a_407_adc.o(i.adc_enable)
-    i.adc_ordinary_channel_set               0x080004dc   Section        0  at32f403a_407_adc.o(i.adc_ordinary_channel_set)
-    i.adc_ordinary_conversion_trigger_set    0x08000584   Section        0  at32f403a_407_adc.o(i.adc_ordinary_conversion_trigger_set)
-    i.adc_ordinary_part_mode_enable          0x080005b8   Section        0  at32f403a_407_adc.o(i.adc_ordinary_part_mode_enable)
-    i.adc_reset                              0x080005c4   Section        0  at32f403a_407_adc.o(i.adc_reset)
-    i.crm_adc_clock_div_set                  0x08000628   Section        0  at32f403a_407_crm.o(i.crm_adc_clock_div_set)
-    i.crm_ahb_div_set                        0x08000648   Section        0  at32f403a_407_crm.o(i.crm_ahb_div_set)
-    i.crm_apb1_div_set                       0x0800065c   Section        0  at32f403a_407_crm.o(i.crm_apb1_div_set)
-    i.crm_apb2_div_set                       0x08000670   Section        0  at32f403a_407_crm.o(i.crm_apb2_div_set)
-    i.crm_auto_step_mode_enable              0x08000684   Section        0  at32f403a_407_crm.o(i.crm_auto_step_mode_enable)
-    i.crm_clock_source_enable                0x080006ac   Section        0  at32f403a_407_crm.o(i.crm_clock_source_enable)
-    i.crm_clocks_freq_get                    0x0800070c   Section        0  at32f403a_407_crm.o(i.crm_clocks_freq_get)
-    i.crm_flag_get                           0x0800083c   Section        0  at32f403a_407_crm.o(i.crm_flag_get)
-    i.crm_hext_stable_wait                   0x0800086c   Section        0  at32f403a_407_crm.o(i.crm_hext_stable_wait)
-    i.crm_periph_clock_enable                0x0800089c   Section        0  at32f403a_407_crm.o(i.crm_periph_clock_enable)
-    i.crm_periph_reset                       0x080008e0   Section        0  at32f403a_407_crm.o(i.crm_periph_reset)
-    i.crm_pll_config                         0x08000924   Section        0  at32f403a_407_crm.o(i.crm_pll_config)
-    i.crm_reset                              0x080009a0   Section        0  at32f403a_407_crm.o(i.crm_reset)
-    i.crm_sysclk_switch                      0x080009f8   Section        0  at32f403a_407_crm.o(i.crm_sysclk_switch)
-    i.crm_sysclk_switch_status_get           0x08000a34   Section        0  at32f403a_407_crm.o(i.crm_sysclk_switch_status_get)
-    i.dma_channel_enable                     0x08000a44   Section        0  at32f403a_407_dma.o(i.dma_channel_enable)
-    i.dma_default_para_init                  0x08000a4e   Section        0  at32f403a_407_dma.o(i.dma_default_para_init)
-    i.dma_flag_clear                         0x08000a68   Section        0  at32f403a_407_dma.o(i.dma_flag_clear)
-    i.dma_flexible_config                    0x08000a88   Section        0  at32f403a_407_dma.o(i.dma_flexible_config)
-    i.dma_init                               0x08000b20   Section        0  at32f403a_407_dma.o(i.dma_init)
-    i.dma_interrupt_enable                   0x08000b7c   Section        0  at32f403a_407_dma.o(i.dma_interrupt_enable)
-    i.dma_interrupt_flag_get                 0x08000b90   Section        0  at32f403a_407_dma.o(i.dma_interrupt_flag_get)
-    i.dma_reset                              0x08000bbc   Section        0  at32f403a_407_dma.o(i.dma_reset)
-    i.gpio_default_para_init                 0x08000c2c   Section        0  at32f403a_407_gpio.o(i.gpio_default_para_init)
-    i.gpio_init                              0x08000c42   Section        0  at32f403a_407_gpio.o(i.gpio_init)
-    i.gpio_pin_remap_config                  0x08000cec   Section        0  at32f403a_407_gpio.o(i.gpio_pin_remap_config)
-    i.main                                   0x08000d38   Section        0  main.o(i.main)
-    i.nvic_irq_enable                        0x08000d7c   Section        0  at32f403a_407_misc.o(i.nvic_irq_enable)
-    i.nvic_priority_group_config             0x08000e44   Section        0  at32f403a_407_misc.o(i.nvic_priority_group_config)
-    i.system_core_clock_update               0x08000e6c   Section        0  system_at32f403a_407.o(i.system_core_clock_update)
-    i.systick_clock_source_config            0x08000f68   Section        0  at32f403a_407_misc.o(i.systick_clock_source_config)
-    i.tmr_base_init                          0x08000f90   Section        0  at32f403a_407_tmr.o(i.tmr_base_init)
-    i.tmr_clock_source_div_set               0x08000fa0   Section        0  at32f403a_407_tmr.o(i.tmr_clock_source_div_set)
-    i.tmr_cnt_dir_set                        0x08000faa   Section        0  at32f403a_407_tmr.o(i.tmr_cnt_dir_set)
-    i.tmr_counter_enable                     0x08000fb4   Section        0  at32f403a_407_tmr.o(i.tmr_counter_enable)
-    i.tmr_period_buffer_enable               0x08000fbe   Section        0  at32f403a_407_tmr.o(i.tmr_period_buffer_enable)
-    i.tmr_primary_mode_select                0x08000fc8   Section        0  at32f403a_407_tmr.o(i.tmr_primary_mode_select)
-    i.tmr_repetition_counter_set             0x08000fd2   Section        0  at32f403a_407_tmr.o(i.tmr_repetition_counter_set)
-    i.tmr_sub_sync_mode_set                  0x08000fdc   Section        0  at32f403a_407_tmr.o(i.tmr_sub_sync_mode_set)
-    i.wk_adc1_init                           0x08000fe8   Section        0  wk_adc.o(i.wk_adc1_init)
-    i.wk_debug_config                        0x080010b4   Section        0  wk_debug.o(i.wk_debug_config)
-    i.wk_dma1_channel1_init                  0x080010c4   Section        0  wk_dma.o(i.wk_dma1_channel1_init)
-    i.wk_dma_channel_config                  0x08001120   Section        0  wk_dma.o(i.wk_dma_channel_config)
-    i.wk_nvic_config                         0x08001128   Section        0  at32f403a_407_wk_config.o(i.wk_nvic_config)
-    i.wk_periph_clock_config                 0x080011f4   Section        0  at32f403a_407_wk_config.o(i.wk_periph_clock_config)
-    i.wk_system_clock_config                 0x0800122c   Section        0  at32f403a_407_wk_config.o(i.wk_system_clock_config)
-    i.wk_timebase_init                       0x080012c4   Section        0  wk_system.o(i.wk_timebase_init)
-    i.wk_tmr1_init                           0x08001308   Section        0  wk_tmr.o(i.wk_tmr1_init)
-    x$fpl$fpinit                             0x08001354   Section       10  fpinit.o(x$fpl$fpinit)
-    $v0                                      0x08001354   Number         0  fpinit.o(x$fpl$fpinit)
-    .constdata                               0x0800135e   Section       40  at32f403a_407_crm.o(.constdata)
-    sclk_ahb_div_table                       0x0800135e   Data          16  at32f403a_407_crm.o(.constdata)
-    ahb_apb1_div_table                       0x0800136e   Data           8  at32f403a_407_crm.o(.constdata)
-    ahb_apb2_div_table                       0x08001376   Data           8  at32f403a_407_crm.o(.constdata)
-    adc_div_table                            0x0800137e   Data           8  at32f403a_407_crm.o(.constdata)
-    .constdata                               0x08001386   Section       16  system_at32f403a_407.o(.constdata)
-    sys_ahb_div_table                        0x08001386   Data          16  system_at32f403a_407.o(.constdata)
-    .data                                    0x20000000   Section        6  main.o(.data)
-    .data                                    0x20000008   Section        4  wk_system.o(.data)
-    .data                                    0x2000000c   Section        4  system_at32f403a_407.o(.data)
-    .bss                                     0x20000010   Section      768  main.o(.bss)
-    .bss                                     0x20000310   Section       96  libspace.o(.bss)
-    HEAP                                     0x20000370   Section      512  startup_at32f403a_407.o(HEAP)
-    Heap_Mem                                 0x20000370   Data         512  startup_at32f403a_407.o(HEAP)
-    STACK                                    0x20000570   Section     1024  startup_at32f403a_407.o(STACK)
-    Stack_Mem                                0x20000570   Data        1024  startup_at32f403a_407.o(STACK)
-    __initial_sp                             0x20000970   Data           0  startup_at32f403a_407.o(STACK)
+    i.adc_base_config                        0x08000454   Section        0  at32f403a_407_adc.o(i.adc_base_config)
+    i.adc_base_default_para_init             0x08000480   Section        0  at32f403a_407_adc.o(i.adc_base_default_para_init)
+    i.adc_calibration_init                   0x0800048e   Section        0  at32f403a_407_adc.o(i.adc_calibration_init)
+    i.adc_calibration_init_status_get        0x0800049a   Section        0  at32f403a_407_adc.o(i.adc_calibration_init_status_get)
+    i.adc_calibration_start                  0x080004ac   Section        0  at32f403a_407_adc.o(i.adc_calibration_start)
+    i.adc_calibration_status_get             0x080004b8   Section        0  at32f403a_407_adc.o(i.adc_calibration_status_get)
+    i.adc_combine_mode_select                0x080004cc   Section        0  at32f403a_407_adc.o(i.adc_combine_mode_select)
+    i.adc_dma_mode_enable                    0x080004e0   Section        0  at32f403a_407_adc.o(i.adc_dma_mode_enable)
+    i.adc_enable                             0x080004ea   Section        0  at32f403a_407_adc.o(i.adc_enable)
+    i.adc_ordinary_channel_set               0x080004f4   Section        0  at32f403a_407_adc.o(i.adc_ordinary_channel_set)
+    i.adc_ordinary_conversion_trigger_set    0x0800059c   Section        0  at32f403a_407_adc.o(i.adc_ordinary_conversion_trigger_set)
+    i.adc_ordinary_part_mode_enable          0x080005d0   Section        0  at32f403a_407_adc.o(i.adc_ordinary_part_mode_enable)
+    i.adc_reset                              0x080005dc   Section        0  at32f403a_407_adc.o(i.adc_reset)
+    i.crm_adc_clock_div_set                  0x08000640   Section        0  at32f403a_407_crm.o(i.crm_adc_clock_div_set)
+    i.crm_ahb_div_set                        0x08000660   Section        0  at32f403a_407_crm.o(i.crm_ahb_div_set)
+    i.crm_apb1_div_set                       0x08000674   Section        0  at32f403a_407_crm.o(i.crm_apb1_div_set)
+    i.crm_apb2_div_set                       0x08000688   Section        0  at32f403a_407_crm.o(i.crm_apb2_div_set)
+    i.crm_auto_step_mode_enable              0x0800069c   Section        0  at32f403a_407_crm.o(i.crm_auto_step_mode_enable)
+    i.crm_clock_source_enable                0x080006c4   Section        0  at32f403a_407_crm.o(i.crm_clock_source_enable)
+    i.crm_clocks_freq_get                    0x08000724   Section        0  at32f403a_407_crm.o(i.crm_clocks_freq_get)
+    i.crm_flag_get                           0x08000854   Section        0  at32f403a_407_crm.o(i.crm_flag_get)
+    i.crm_hext_stable_wait                   0x08000884   Section        0  at32f403a_407_crm.o(i.crm_hext_stable_wait)
+    i.crm_periph_clock_enable                0x080008b4   Section        0  at32f403a_407_crm.o(i.crm_periph_clock_enable)
+    i.crm_periph_reset                       0x080008f8   Section        0  at32f403a_407_crm.o(i.crm_periph_reset)
+    i.crm_pll_config                         0x0800093c   Section        0  at32f403a_407_crm.o(i.crm_pll_config)
+    i.crm_reset                              0x080009b8   Section        0  at32f403a_407_crm.o(i.crm_reset)
+    i.crm_sysclk_switch                      0x08000a10   Section        0  at32f403a_407_crm.o(i.crm_sysclk_switch)
+    i.crm_sysclk_switch_status_get           0x08000a4c   Section        0  at32f403a_407_crm.o(i.crm_sysclk_switch_status_get)
+    i.dma_channel_enable                     0x08000a5c   Section        0  at32f403a_407_dma.o(i.dma_channel_enable)
+    i.dma_default_para_init                  0x08000a66   Section        0  at32f403a_407_dma.o(i.dma_default_para_init)
+    i.dma_flag_clear                         0x08000a80   Section        0  at32f403a_407_dma.o(i.dma_flag_clear)
+    i.dma_flexible_config                    0x08000aa0   Section        0  at32f403a_407_dma.o(i.dma_flexible_config)
+    i.dma_init                               0x08000b38   Section        0  at32f403a_407_dma.o(i.dma_init)
+    i.dma_interrupt_enable                   0x08000b94   Section        0  at32f403a_407_dma.o(i.dma_interrupt_enable)
+    i.dma_interrupt_flag_get                 0x08000ba8   Section        0  at32f403a_407_dma.o(i.dma_interrupt_flag_get)
+    i.dma_reset                              0x08000bd4   Section        0  at32f403a_407_dma.o(i.dma_reset)
+    i.gpio_default_para_init                 0x08000c44   Section        0  at32f403a_407_gpio.o(i.gpio_default_para_init)
+    i.gpio_init                              0x08000c5a   Section        0  at32f403a_407_gpio.o(i.gpio_init)
+    i.gpio_pin_remap_config                  0x08000d04   Section        0  at32f403a_407_gpio.o(i.gpio_pin_remap_config)
+    i.main                                   0x08000d50   Section        0  main.o(i.main)
+    i.nvic_irq_enable                        0x08000de8   Section        0  at32f403a_407_misc.o(i.nvic_irq_enable)
+    i.nvic_priority_group_config             0x08000eb0   Section        0  at32f403a_407_misc.o(i.nvic_priority_group_config)
+    i.system_core_clock_update               0x08000ed8   Section        0  system_at32f403a_407.o(i.system_core_clock_update)
+    i.systick_clock_source_config            0x08000fd4   Section        0  at32f403a_407_misc.o(i.systick_clock_source_config)
+    i.tmr_base_init                          0x08000ffc   Section        0  at32f403a_407_tmr.o(i.tmr_base_init)
+    i.tmr_clock_source_div_set               0x0800100c   Section        0  at32f403a_407_tmr.o(i.tmr_clock_source_div_set)
+    i.tmr_cnt_dir_set                        0x08001016   Section        0  at32f403a_407_tmr.o(i.tmr_cnt_dir_set)
+    i.tmr_counter_enable                     0x08001020   Section        0  at32f403a_407_tmr.o(i.tmr_counter_enable)
+    i.tmr_period_buffer_enable               0x0800102a   Section        0  at32f403a_407_tmr.o(i.tmr_period_buffer_enable)
+    i.tmr_primary_mode_select                0x08001034   Section        0  at32f403a_407_tmr.o(i.tmr_primary_mode_select)
+    i.tmr_repetition_counter_set             0x0800103e   Section        0  at32f403a_407_tmr.o(i.tmr_repetition_counter_set)
+    i.tmr_sub_sync_mode_set                  0x08001048   Section        0  at32f403a_407_tmr.o(i.tmr_sub_sync_mode_set)
+    i.wk_adc1_init                           0x08001054   Section        0  wk_adc.o(i.wk_adc1_init)
+    i.wk_adc2_init                           0x080010fc   Section        0  wk_adc.o(i.wk_adc2_init)
+    i.wk_debug_config                        0x08001194   Section        0  wk_debug.o(i.wk_debug_config)
+    i.wk_dma1_channel1_init                  0x080011a4   Section        0  wk_dma.o(i.wk_dma1_channel1_init)
+    i.wk_dma_channel_config                  0x08001204   Section        0  wk_dma.o(i.wk_dma_channel_config)
+    i.wk_nvic_config                         0x0800120c   Section        0  at32f403a_407_wk_config.o(i.wk_nvic_config)
+    i.wk_periph_clock_config                 0x080012d8   Section        0  at32f403a_407_wk_config.o(i.wk_periph_clock_config)
+    i.wk_system_clock_config                 0x0800131c   Section        0  at32f403a_407_wk_config.o(i.wk_system_clock_config)
+    i.wk_timebase_init                       0x080013b4   Section        0  wk_system.o(i.wk_timebase_init)
+    i.wk_tmr1_init                           0x080013f8   Section        0  wk_tmr.o(i.wk_tmr1_init)
+    x$fpl$fpinit                             0x08001444   Section       10  fpinit.o(x$fpl$fpinit)
+    $v0                                      0x08001444   Number         0  fpinit.o(x$fpl$fpinit)
+    .constdata                               0x0800144e   Section       40  at32f403a_407_crm.o(.constdata)
+    sclk_ahb_div_table                       0x0800144e   Data          16  at32f403a_407_crm.o(.constdata)
+    ahb_apb1_div_table                       0x0800145e   Data           8  at32f403a_407_crm.o(.constdata)
+    ahb_apb2_div_table                       0x08001466   Data           8  at32f403a_407_crm.o(.constdata)
+    adc_div_table                            0x0800146e   Data           8  at32f403a_407_crm.o(.constdata)
+    .constdata                               0x08001476   Section       16  system_at32f403a_407.o(.constdata)
+    sys_ahb_div_table                        0x08001476   Data          16  system_at32f403a_407.o(.constdata)
+    .data                                    0x20000000   Section       12  main.o(.data)
+    .data                                    0x2000000c   Section        4  wk_system.o(.data)
+    .data                                    0x20000010   Section        4  system_at32f403a_407.o(.data)
+    .bss                                     0x20000014   Section      768  main.o(.bss)
+    .bss                                     0x20000314   Section       96  libspace.o(.bss)
+    HEAP                                     0x20000378   Section      512  startup_at32f403a_407.o(HEAP)
+    Heap_Mem                                 0x20000378   Data         512  startup_at32f403a_407.o(HEAP)
+    STACK                                    0x20000578   Section     1024  startup_at32f403a_407.o(STACK)
+    Stack_Mem                                0x20000578   Data        1024  startup_at32f403a_407.o(STACK)
+    __initial_sp                             0x20000978   Data           0  startup_at32f403a_407.o(STACK)
 
     Global Symbols
 
@@ -922,80 +934,81 @@ Image Symbol Table
     SysTick_Handler                          0x08000349   Thumb Code     2  at32f403a_407_int.o(i.SysTick_Handler)
     SystemInit                               0x0800034d   Thumb Code   100  system_at32f403a_407.o(i.SystemInit)
     UsageFault_Handler                       0x080003bd   Thumb Code     4  at32f403a_407_int.o(i.UsageFault_Handler)
-    adc1_dma1_usr_cb                         0x080003f9   Thumb Code    54  main.o(i.adc1_dma1_usr_cb)
-    adc_base_config                          0x0800043d   Thumb Code    44  at32f403a_407_adc.o(i.adc_base_config)
-    adc_base_default_para_init               0x08000469   Thumb Code    14  at32f403a_407_adc.o(i.adc_base_default_para_init)
-    adc_calibration_init                     0x08000477   Thumb Code    12  at32f403a_407_adc.o(i.adc_calibration_init)
-    adc_calibration_init_status_get          0x08000483   Thumb Code    18  at32f403a_407_adc.o(i.adc_calibration_init_status_get)
-    adc_calibration_start                    0x08000495   Thumb Code    12  at32f403a_407_adc.o(i.adc_calibration_start)
-    adc_calibration_status_get               0x080004a1   Thumb Code    18  at32f403a_407_adc.o(i.adc_calibration_status_get)
-    adc_combine_mode_select                  0x080004b5   Thumb Code    14  at32f403a_407_adc.o(i.adc_combine_mode_select)
-    adc_dma_mode_enable                      0x080004c9   Thumb Code    10  at32f403a_407_adc.o(i.adc_dma_mode_enable)
-    adc_enable                               0x080004d3   Thumb Code    10  at32f403a_407_adc.o(i.adc_enable)
-    adc_ordinary_channel_set                 0x080004dd   Thumb Code   168  at32f403a_407_adc.o(i.adc_ordinary_channel_set)
-    adc_ordinary_conversion_trigger_set      0x08000585   Thumb Code    52  at32f403a_407_adc.o(i.adc_ordinary_conversion_trigger_set)
-    adc_ordinary_part_mode_enable            0x080005b9   Thumb Code    10  at32f403a_407_adc.o(i.adc_ordinary_part_mode_enable)
-    adc_reset                                0x080005c5   Thumb Code    84  at32f403a_407_adc.o(i.adc_reset)
-    crm_adc_clock_div_set                    0x08000629   Thumb Code    28  at32f403a_407_crm.o(i.crm_adc_clock_div_set)
-    crm_ahb_div_set                          0x08000649   Thumb Code    14  at32f403a_407_crm.o(i.crm_ahb_div_set)
-    crm_apb1_div_set                         0x0800065d   Thumb Code    14  at32f403a_407_crm.o(i.crm_apb1_div_set)
-    crm_apb2_div_set                         0x08000671   Thumb Code    14  at32f403a_407_crm.o(i.crm_apb2_div_set)
-    crm_auto_step_mode_enable                0x08000685   Thumb Code    34  at32f403a_407_crm.o(i.crm_auto_step_mode_enable)
-    crm_clock_source_enable                  0x080006ad   Thumb Code    90  at32f403a_407_crm.o(i.crm_clock_source_enable)
-    crm_clocks_freq_get                      0x0800070d   Thumb Code   268  at32f403a_407_crm.o(i.crm_clocks_freq_get)
-    crm_flag_get                             0x0800083d   Thumb Code    42  at32f403a_407_crm.o(i.crm_flag_get)
-    crm_hext_stable_wait                     0x0800086d   Thumb Code    46  at32f403a_407_crm.o(i.crm_hext_stable_wait)
-    crm_periph_clock_enable                  0x0800089d   Thumb Code    62  at32f403a_407_crm.o(i.crm_periph_clock_enable)
-    crm_periph_reset                         0x080008e1   Thumb Code    62  at32f403a_407_crm.o(i.crm_periph_reset)
-    crm_pll_config                           0x08000925   Thumb Code   118  at32f403a_407_crm.o(i.crm_pll_config)
-    crm_reset                                0x080009a1   Thumb Code    80  at32f403a_407_crm.o(i.crm_reset)
-    crm_sysclk_switch                        0x080009f9   Thumb Code    54  at32f403a_407_crm.o(i.crm_sysclk_switch)
-    crm_sysclk_switch_status_get             0x08000a35   Thumb Code    10  at32f403a_407_crm.o(i.crm_sysclk_switch_status_get)
-    dma_channel_enable                       0x08000a45   Thumb Code    10  at32f403a_407_dma.o(i.dma_channel_enable)
-    dma_default_para_init                    0x08000a4f   Thumb Code    24  at32f403a_407_dma.o(i.dma_default_para_init)
-    dma_flag_clear                           0x08000a69   Thumb Code    22  at32f403a_407_dma.o(i.dma_flag_clear)
-    dma_flexible_config                      0x08000a89   Thumb Code   152  at32f403a_407_dma.o(i.dma_flexible_config)
-    dma_init                                 0x08000b21   Thumb Code    92  at32f403a_407_dma.o(i.dma_init)
-    dma_interrupt_enable                     0x08000b7d   Thumb Code    18  at32f403a_407_dma.o(i.dma_interrupt_enable)
-    dma_interrupt_flag_get                   0x08000b91   Thumb Code    36  at32f403a_407_dma.o(i.dma_interrupt_flag_get)
-    dma_reset                                0x08000bbd   Thumb Code   102  at32f403a_407_dma.o(i.dma_reset)
-    gpio_default_para_init                   0x08000c2d   Thumb Code    22  at32f403a_407_gpio.o(i.gpio_default_para_init)
-    gpio_init                                0x08000c43   Thumb Code   168  at32f403a_407_gpio.o(i.gpio_init)
-    gpio_pin_remap_config                    0x08000ced   Thumb Code    70  at32f403a_407_gpio.o(i.gpio_pin_remap_config)
-    main                                     0x08000d39   Thumb Code    56  main.o(i.main)
-    nvic_irq_enable                          0x08000d7d   Thumb Code   190  at32f403a_407_misc.o(i.nvic_irq_enable)
-    nvic_priority_group_config               0x08000e45   Thumb Code    32  at32f403a_407_misc.o(i.nvic_priority_group_config)
-    system_core_clock_update                 0x08000e6d   Thumb Code   222  system_at32f403a_407.o(i.system_core_clock_update)
-    systick_clock_source_config              0x08000f69   Thumb Code    40  at32f403a_407_misc.o(i.systick_clock_source_config)
-    tmr_base_init                            0x08000f91   Thumb Code    16  at32f403a_407_tmr.o(i.tmr_base_init)
-    tmr_clock_source_div_set                 0x08000fa1   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_clock_source_div_set)
-    tmr_cnt_dir_set                          0x08000fab   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_cnt_dir_set)
-    tmr_counter_enable                       0x08000fb5   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_counter_enable)
-    tmr_period_buffer_enable                 0x08000fbf   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_period_buffer_enable)
-    tmr_primary_mode_select                  0x08000fc9   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_primary_mode_select)
-    tmr_repetition_counter_set               0x08000fd3   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_repetition_counter_set)
-    tmr_sub_sync_mode_set                    0x08000fdd   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_sub_sync_mode_set)
-    wk_adc1_init                             0x08000fe9   Thumb Code   194  wk_adc.o(i.wk_adc1_init)
-    wk_debug_config                          0x080010b5   Thumb Code    12  wk_debug.o(i.wk_debug_config)
-    wk_dma1_channel1_init                    0x080010c5   Thumb Code    86  wk_dma.o(i.wk_dma1_channel1_init)
-    wk_dma_channel_config                    0x08001121   Thumb Code     8  wk_dma.o(i.wk_dma_channel_config)
-    wk_nvic_config                           0x08001129   Thumb Code   202  at32f403a_407_wk_config.o(i.wk_nvic_config)
-    wk_periph_clock_config                   0x080011f5   Thumb Code    52  at32f403a_407_wk_config.o(i.wk_periph_clock_config)
-    wk_system_clock_config                   0x0800122d   Thumb Code   146  at32f403a_407_wk_config.o(i.wk_system_clock_config)
-    wk_timebase_init                         0x080012c5   Thumb Code    60  wk_system.o(i.wk_timebase_init)
-    wk_tmr1_init                             0x08001309   Thumb Code    72  wk_tmr.o(i.wk_tmr1_init)
-    _fp_init                                 0x08001355   Thumb Code    10  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x0800135d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x0800135d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    Region$$Table$$Base                      0x08001398   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x080013b8   Number         0  anon$$obj.o(Region$$Table)
+    adc1_dma1_usr_cb                         0x080003f9   Thumb Code    78  main.o(i.adc1_dma1_usr_cb)
+    adc_base_config                          0x08000455   Thumb Code    44  at32f403a_407_adc.o(i.adc_base_config)
+    adc_base_default_para_init               0x08000481   Thumb Code    14  at32f403a_407_adc.o(i.adc_base_default_para_init)
+    adc_calibration_init                     0x0800048f   Thumb Code    12  at32f403a_407_adc.o(i.adc_calibration_init)
+    adc_calibration_init_status_get          0x0800049b   Thumb Code    18  at32f403a_407_adc.o(i.adc_calibration_init_status_get)
+    adc_calibration_start                    0x080004ad   Thumb Code    12  at32f403a_407_adc.o(i.adc_calibration_start)
+    adc_calibration_status_get               0x080004b9   Thumb Code    18  at32f403a_407_adc.o(i.adc_calibration_status_get)
+    adc_combine_mode_select                  0x080004cd   Thumb Code    14  at32f403a_407_adc.o(i.adc_combine_mode_select)
+    adc_dma_mode_enable                      0x080004e1   Thumb Code    10  at32f403a_407_adc.o(i.adc_dma_mode_enable)
+    adc_enable                               0x080004eb   Thumb Code    10  at32f403a_407_adc.o(i.adc_enable)
+    adc_ordinary_channel_set                 0x080004f5   Thumb Code   168  at32f403a_407_adc.o(i.adc_ordinary_channel_set)
+    adc_ordinary_conversion_trigger_set      0x0800059d   Thumb Code    52  at32f403a_407_adc.o(i.adc_ordinary_conversion_trigger_set)
+    adc_ordinary_part_mode_enable            0x080005d1   Thumb Code    10  at32f403a_407_adc.o(i.adc_ordinary_part_mode_enable)
+    adc_reset                                0x080005dd   Thumb Code    84  at32f403a_407_adc.o(i.adc_reset)
+    crm_adc_clock_div_set                    0x08000641   Thumb Code    28  at32f403a_407_crm.o(i.crm_adc_clock_div_set)
+    crm_ahb_div_set                          0x08000661   Thumb Code    14  at32f403a_407_crm.o(i.crm_ahb_div_set)
+    crm_apb1_div_set                         0x08000675   Thumb Code    14  at32f403a_407_crm.o(i.crm_apb1_div_set)
+    crm_apb2_div_set                         0x08000689   Thumb Code    14  at32f403a_407_crm.o(i.crm_apb2_div_set)
+    crm_auto_step_mode_enable                0x0800069d   Thumb Code    34  at32f403a_407_crm.o(i.crm_auto_step_mode_enable)
+    crm_clock_source_enable                  0x080006c5   Thumb Code    90  at32f403a_407_crm.o(i.crm_clock_source_enable)
+    crm_clocks_freq_get                      0x08000725   Thumb Code   268  at32f403a_407_crm.o(i.crm_clocks_freq_get)
+    crm_flag_get                             0x08000855   Thumb Code    42  at32f403a_407_crm.o(i.crm_flag_get)
+    crm_hext_stable_wait                     0x08000885   Thumb Code    46  at32f403a_407_crm.o(i.crm_hext_stable_wait)
+    crm_periph_clock_enable                  0x080008b5   Thumb Code    62  at32f403a_407_crm.o(i.crm_periph_clock_enable)
+    crm_periph_reset                         0x080008f9   Thumb Code    62  at32f403a_407_crm.o(i.crm_periph_reset)
+    crm_pll_config                           0x0800093d   Thumb Code   118  at32f403a_407_crm.o(i.crm_pll_config)
+    crm_reset                                0x080009b9   Thumb Code    80  at32f403a_407_crm.o(i.crm_reset)
+    crm_sysclk_switch                        0x08000a11   Thumb Code    54  at32f403a_407_crm.o(i.crm_sysclk_switch)
+    crm_sysclk_switch_status_get             0x08000a4d   Thumb Code    10  at32f403a_407_crm.o(i.crm_sysclk_switch_status_get)
+    dma_channel_enable                       0x08000a5d   Thumb Code    10  at32f403a_407_dma.o(i.dma_channel_enable)
+    dma_default_para_init                    0x08000a67   Thumb Code    24  at32f403a_407_dma.o(i.dma_default_para_init)
+    dma_flag_clear                           0x08000a81   Thumb Code    22  at32f403a_407_dma.o(i.dma_flag_clear)
+    dma_flexible_config                      0x08000aa1   Thumb Code   152  at32f403a_407_dma.o(i.dma_flexible_config)
+    dma_init                                 0x08000b39   Thumb Code    92  at32f403a_407_dma.o(i.dma_init)
+    dma_interrupt_enable                     0x08000b95   Thumb Code    18  at32f403a_407_dma.o(i.dma_interrupt_enable)
+    dma_interrupt_flag_get                   0x08000ba9   Thumb Code    36  at32f403a_407_dma.o(i.dma_interrupt_flag_get)
+    dma_reset                                0x08000bd5   Thumb Code   102  at32f403a_407_dma.o(i.dma_reset)
+    gpio_default_para_init                   0x08000c45   Thumb Code    22  at32f403a_407_gpio.o(i.gpio_default_para_init)
+    gpio_init                                0x08000c5b   Thumb Code   168  at32f403a_407_gpio.o(i.gpio_init)
+    gpio_pin_remap_config                    0x08000d05   Thumb Code    70  at32f403a_407_gpio.o(i.gpio_pin_remap_config)
+    main                                     0x08000d51   Thumb Code   134  main.o(i.main)
+    nvic_irq_enable                          0x08000de9   Thumb Code   190  at32f403a_407_misc.o(i.nvic_irq_enable)
+    nvic_priority_group_config               0x08000eb1   Thumb Code    32  at32f403a_407_misc.o(i.nvic_priority_group_config)
+    system_core_clock_update                 0x08000ed9   Thumb Code   222  system_at32f403a_407.o(i.system_core_clock_update)
+    systick_clock_source_config              0x08000fd5   Thumb Code    40  at32f403a_407_misc.o(i.systick_clock_source_config)
+    tmr_base_init                            0x08000ffd   Thumb Code    16  at32f403a_407_tmr.o(i.tmr_base_init)
+    tmr_clock_source_div_set                 0x0800100d   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_clock_source_div_set)
+    tmr_cnt_dir_set                          0x08001017   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_cnt_dir_set)
+    tmr_counter_enable                       0x08001021   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_counter_enable)
+    tmr_period_buffer_enable                 0x0800102b   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_period_buffer_enable)
+    tmr_primary_mode_select                  0x08001035   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_primary_mode_select)
+    tmr_repetition_counter_set               0x0800103f   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_repetition_counter_set)
+    tmr_sub_sync_mode_set                    0x08001049   Thumb Code    10  at32f403a_407_tmr.o(i.tmr_sub_sync_mode_set)
+    wk_adc1_init                             0x08001055   Thumb Code   158  wk_adc.o(i.wk_adc1_init)
+    wk_adc2_init                             0x080010fd   Thumb Code   144  wk_adc.o(i.wk_adc2_init)
+    wk_debug_config                          0x08001195   Thumb Code    12  wk_debug.o(i.wk_debug_config)
+    wk_dma1_channel1_init                    0x080011a5   Thumb Code    90  wk_dma.o(i.wk_dma1_channel1_init)
+    wk_dma_channel_config                    0x08001205   Thumb Code     8  wk_dma.o(i.wk_dma_channel_config)
+    wk_nvic_config                           0x0800120d   Thumb Code   202  at32f403a_407_wk_config.o(i.wk_nvic_config)
+    wk_periph_clock_config                   0x080012d9   Thumb Code    62  at32f403a_407_wk_config.o(i.wk_periph_clock_config)
+    wk_system_clock_config                   0x0800131d   Thumb Code   146  at32f403a_407_wk_config.o(i.wk_system_clock_config)
+    wk_timebase_init                         0x080013b5   Thumb Code    60  wk_system.o(i.wk_timebase_init)
+    wk_tmr1_init                             0x080013f9   Thumb Code    72  wk_tmr.o(i.wk_tmr1_init)
+    _fp_init                                 0x08001445   Thumb Code    10  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x0800144d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x0800144d   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    Region$$Table$$Base                      0x08001488   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x080014a8   Number         0  anon$$obj.o(Region$$Table)
     adc1_sample_index                        0x20000000   Data           1  main.o(.data)
-    adc1_onec_sample_buf                     0x20000002   Data           4  main.o(.data)
-    ticks_count_us                           0x20000008   Data           4  wk_system.o(.data)
-    system_core_clock                        0x2000000c   Data           4  system_at32f403a_407.o(.data)
-    adc1_sample_buf                          0x20000010   Data         768  main.o(.bss)
-    __libspace_start                         0x20000310   Data          96  libspace.o(.bss)
-    __temporary_stack_top$libspace           0x20000370   Data           0  libspace.o(.bss)
+    adc1_onec_sample_buf                     0x20000004   Data           8  main.o(.data)
+    ticks_count_us                           0x2000000c   Data           4  wk_system.o(.data)
+    system_core_clock                        0x20000010   Data           4  system_at32f403a_407.o(.data)
+    adc1_sample_buf                          0x20000014   Data         768  main.o(.bss)
+    __libspace_start                         0x20000314   Data          96  libspace.o(.bss)
+    __temporary_stack_top$libspace           0x20000374   Data           0  libspace.o(.bss)
 
 
 
@@ -1005,70 +1018,70 @@ Memory Map of the image
 
   Image Entry point : 0x08000185
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000013c8, Max: 0x00100000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000014bc, Max: 0x00100000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000013b8, Max: 0x00100000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x000014a8, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x08000000   0x08000000   0x00000184   Data   RO         1910    RESET               startup_at32f403a_407.o
-    0x08000184   0x08000184   0x00000008   Code   RO         1956  * !!!main             c_w.l(__main.o)
-    0x0800018c   0x0800018c   0x00000034   Code   RO         2115    !!!scatter          c_w.l(__scatter.o)
-    0x080001c0   0x080001c0   0x0000001a   Code   RO         2117    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x08000000   0x08000000   0x00000184   Data   RO         1916    RESET               startup_at32f403a_407.o
+    0x08000184   0x08000184   0x00000008   Code   RO         1962  * !!!main             c_w.l(__main.o)
+    0x0800018c   0x0800018c   0x00000034   Code   RO         2121    !!!scatter          c_w.l(__scatter.o)
+    0x080001c0   0x080001c0   0x0000001a   Code   RO         2123    !!handler_copy      c_w.l(__scatter_copy.o)
     0x080001da   0x080001da   0x00000002   PAD
-    0x080001dc   0x080001dc   0x0000001c   Code   RO         2119    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x080001f8   0x080001f8   0x00000002   Code   RO         1983    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x080001fa   0x080001fa   0x00000004   Code   RO         1989    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         1992    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         1995    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         1997    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         1999    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2002    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2004    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2006    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2008    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2010    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2012    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2014    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2016    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2018    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2020    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2022    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2026    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2028    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2030    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000000   Code   RO         2032    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x080001fe   0x080001fe   0x00000002   Code   RO         2033    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
-    0x08000200   0x08000200   0x00000002   Code   RO         2053    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2066    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2068    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2070    .ARM.Collect$$libshutdown$$00000006  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2073    .ARM.Collect$$libshutdown$$00000009  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2076    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2078    .ARM.Collect$$libshutdown$$0000000E  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000000   Code   RO         2081    .ARM.Collect$$libshutdown$$00000011  c_w.l(libshutdown2.o)
-    0x08000202   0x08000202   0x00000002   Code   RO         2082    .ARM.Collect$$libshutdown$$00000012  c_w.l(libshutdown2.o)
-    0x08000204   0x08000204   0x00000000   Code   RO         1958    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000204   0x08000204   0x00000000   Code   RO         1960    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000204   0x08000204   0x00000006   Code   RO         1972    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x0800020a   0x0800020a   0x00000000   Code   RO         1962    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x0800020a   0x0800020a   0x00000004   Code   RO         1963    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x0800020e   0x0800020e   0x00000000   Code   RO         1965    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x0800020e   0x0800020e   0x00000008   Code   RO         1966    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x08000216   0x08000216   0x00000002   Code   RO         1987    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x08000218   0x08000218   0x00000000   Code   RO         2035    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x08000218   0x08000218   0x00000004   Code   RO         2036    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x0800021c   0x0800021c   0x00000006   Code   RO         2037    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x080001dc   0x080001dc   0x0000001c   Code   RO         2125    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x080001f8   0x080001f8   0x00000002   Code   RO         1989    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x080001fa   0x080001fa   0x00000004   Code   RO         1995    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         1998    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2001    .ARM.Collect$$libinit$$0000000A  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2003    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2005    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2008    .ARM.Collect$$libinit$$00000011  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2010    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2012    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2014    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2016    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2018    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2020    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2022    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2024    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2026    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2028    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2032    .ARM.Collect$$libinit$$0000002C  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2034    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2036    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000000   Code   RO         2038    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x080001fe   0x080001fe   0x00000002   Code   RO         2039    .ARM.Collect$$libinit$$00000033  c_w.l(libinit2.o)
+    0x08000200   0x08000200   0x00000002   Code   RO         2059    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2072    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2074    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2076    .ARM.Collect$$libshutdown$$00000006  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2079    .ARM.Collect$$libshutdown$$00000009  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2082    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2084    .ARM.Collect$$libshutdown$$0000000E  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000000   Code   RO         2087    .ARM.Collect$$libshutdown$$00000011  c_w.l(libshutdown2.o)
+    0x08000202   0x08000202   0x00000002   Code   RO         2088    .ARM.Collect$$libshutdown$$00000012  c_w.l(libshutdown2.o)
+    0x08000204   0x08000204   0x00000000   Code   RO         1964    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000204   0x08000204   0x00000000   Code   RO         1966    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000204   0x08000204   0x00000006   Code   RO         1978    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x0800020a   0x0800020a   0x00000000   Code   RO         1968    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x0800020a   0x0800020a   0x00000004   Code   RO         1969    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x0800020e   0x0800020e   0x00000000   Code   RO         1971    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x0800020e   0x0800020e   0x00000008   Code   RO         1972    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x08000216   0x08000216   0x00000002   Code   RO         1993    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x08000218   0x08000218   0x00000000   Code   RO         2041    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x08000218   0x08000218   0x00000004   Code   RO         2042    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x0800021c   0x0800021c   0x00000006   Code   RO         2043    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x08000222   0x08000222   0x00000002   PAD
-    0x08000224   0x08000224   0x00000040   Code   RO         1911    .text               startup_at32f403a_407.o
-    0x08000264   0x08000264   0x00000006   Code   RO         1954    .text               c_w.l(heapauxi.o)
-    0x0800026a   0x0800026a   0x0000004a   Code   RO         1974    .text               c_w.l(sys_stackheap_outer.o)
-    0x080002b4   0x080002b4   0x00000012   Code   RO         1976    .text               c_w.l(exit.o)
+    0x08000224   0x08000224   0x00000040   Code   RO         1917    .text               startup_at32f403a_407.o
+    0x08000264   0x08000264   0x00000006   Code   RO         1960    .text               c_w.l(heapauxi.o)
+    0x0800026a   0x0800026a   0x0000004a   Code   RO         1980    .text               c_w.l(sys_stackheap_outer.o)
+    0x080002b4   0x080002b4   0x00000012   Code   RO         1982    .text               c_w.l(exit.o)
     0x080002c6   0x080002c6   0x00000002   PAD
-    0x080002c8   0x080002c8   0x00000008   Code   RO         1984    .text               c_w.l(libspace.o)
-    0x080002d0   0x080002d0   0x0000000c   Code   RO         2045    .text               c_w.l(sys_exit.o)
-    0x080002dc   0x080002dc   0x00000002   Code   RO         2056    .text               c_w.l(use_no_semi.o)
-    0x080002de   0x080002de   0x00000000   Code   RO         2058    .text               c_w.l(indicate_semi.o)
+    0x080002c8   0x080002c8   0x00000008   Code   RO         1990    .text               c_w.l(libspace.o)
+    0x080002d0   0x080002d0   0x0000000c   Code   RO         2051    .text               c_w.l(sys_exit.o)
+    0x080002dc   0x080002dc   0x00000002   Code   RO         2062    .text               c_w.l(use_no_semi.o)
+    0x080002de   0x080002de   0x00000000   Code   RO         2064    .text               c_w.l(indicate_semi.o)
     0x080002de   0x080002de   0x00000004   Code   RO          177    i.BusFault_Handler  at32f403a_407_int.o
     0x080002e2   0x080002e2   0x00000016   Code   RO          178    i.DMA1_Channel1_IRQHandler  at32f403a_407_int.o
     0x080002f8   0x080002f8   0x00000002   Code   RO          179    i.DebugMon_Handler  at32f403a_407_int.o
@@ -1080,99 +1093,100 @@ Memory Map of the image
     0x08000346   0x08000346   0x00000002   Code   RO          184    i.SVC_Handler       at32f403a_407_int.o
     0x08000348   0x08000348   0x00000002   Code   RO          185    i.SysTick_Handler   at32f403a_407_int.o
     0x0800034a   0x0800034a   0x00000002   PAD
-    0x0800034c   0x0800034c   0x00000070   Code   RO         1918    i.SystemInit        system_at32f403a_407.o
+    0x0800034c   0x0800034c   0x00000070   Code   RO         1924    i.SystemInit        system_at32f403a_407.o
     0x080003bc   0x080003bc   0x00000004   Code   RO          186    i.UsageFault_Handler  at32f403a_407_int.o
     0x080003c0   0x080003c0   0x00000010   Code   RO          123    i.__NVIC_GetPriorityGrouping  at32f403a_407_wk_config.o
     0x080003d0   0x080003d0   0x00000028   Code   RO          124    i.__NVIC_SetPriority  at32f403a_407_wk_config.o
-    0x080003f8   0x080003f8   0x00000044   Code   RO            4    i.adc1_dma1_usr_cb  main.o
-    0x0800043c   0x0800043c   0x0000002c   Code   RO         1204    i.adc_base_config   at32f403a_407_adc.o
-    0x08000468   0x08000468   0x0000000e   Code   RO         1205    i.adc_base_default_para_init  at32f403a_407_adc.o
-    0x08000476   0x08000476   0x0000000c   Code   RO         1206    i.adc_calibration_init  at32f403a_407_adc.o
-    0x08000482   0x08000482   0x00000012   Code   RO         1207    i.adc_calibration_init_status_get  at32f403a_407_adc.o
-    0x08000494   0x08000494   0x0000000c   Code   RO         1208    i.adc_calibration_start  at32f403a_407_adc.o
-    0x080004a0   0x080004a0   0x00000012   Code   RO         1209    i.adc_calibration_status_get  at32f403a_407_adc.o
-    0x080004b2   0x080004b2   0x00000002   PAD
-    0x080004b4   0x080004b4   0x00000014   Code   RO         1210    i.adc_combine_mode_select  at32f403a_407_adc.o
-    0x080004c8   0x080004c8   0x0000000a   Code   RO         1212    i.adc_dma_mode_enable  at32f403a_407_adc.o
-    0x080004d2   0x080004d2   0x0000000a   Code   RO         1213    i.adc_enable        at32f403a_407_adc.o
-    0x080004dc   0x080004dc   0x000000a8   Code   RO         1218    i.adc_ordinary_channel_set  at32f403a_407_adc.o
-    0x08000584   0x08000584   0x00000034   Code   RO         1220    i.adc_ordinary_conversion_trigger_set  at32f403a_407_adc.o
-    0x080005b8   0x080005b8   0x0000000a   Code   RO         1222    i.adc_ordinary_part_mode_enable  at32f403a_407_adc.o
-    0x080005c2   0x080005c2   0x00000002   PAD
-    0x080005c4   0x080005c4   0x00000064   Code   RO         1234    i.adc_reset         at32f403a_407_adc.o
-    0x08000628   0x08000628   0x00000020   Code   RO          399    i.crm_adc_clock_div_set  at32f403a_407_crm.o
-    0x08000648   0x08000648   0x00000014   Code   RO          400    i.crm_ahb_div_set   at32f403a_407_crm.o
-    0x0800065c   0x0800065c   0x00000014   Code   RO          401    i.crm_apb1_div_set  at32f403a_407_crm.o
-    0x08000670   0x08000670   0x00000014   Code   RO          402    i.crm_apb2_div_set  at32f403a_407_crm.o
-    0x08000684   0x08000684   0x00000028   Code   RO          403    i.crm_auto_step_mode_enable  at32f403a_407_crm.o
-    0x080006ac   0x080006ac   0x00000060   Code   RO          409    i.crm_clock_source_enable  at32f403a_407_crm.o
-    0x0800070c   0x0800070c   0x00000130   Code   RO          410    i.crm_clocks_freq_get  at32f403a_407_crm.o
-    0x0800083c   0x0800083c   0x00000030   Code   RO          412    i.crm_flag_get      at32f403a_407_crm.o
-    0x0800086c   0x0800086c   0x0000002e   Code   RO          415    i.crm_hext_stable_wait  at32f403a_407_crm.o
-    0x0800089a   0x0800089a   0x00000002   PAD
-    0x0800089c   0x0800089c   0x00000044   Code   RO          423    i.crm_periph_clock_enable  at32f403a_407_crm.o
-    0x080008e0   0x080008e0   0x00000044   Code   RO          424    i.crm_periph_reset  at32f403a_407_crm.o
-    0x08000924   0x08000924   0x0000007c   Code   RO          426    i.crm_pll_config    at32f403a_407_crm.o
-    0x080009a0   0x080009a0   0x00000058   Code   RO          427    i.crm_reset         at32f403a_407_crm.o
-    0x080009f8   0x080009f8   0x0000003c   Code   RO          430    i.crm_sysclk_switch  at32f403a_407_crm.o
-    0x08000a34   0x08000a34   0x00000010   Code   RO          431    i.crm_sysclk_switch_status_get  at32f403a_407_crm.o
-    0x08000a44   0x08000a44   0x0000000a   Code   RO         1432    i.dma_channel_enable  at32f403a_407_dma.o
-    0x08000a4e   0x08000a4e   0x00000018   Code   RO         1435    i.dma_default_para_init  at32f403a_407_dma.o
-    0x08000a66   0x08000a66   0x00000002   PAD
-    0x08000a68   0x08000a68   0x00000020   Code   RO         1436    i.dma_flag_clear    at32f403a_407_dma.o
-    0x08000a88   0x08000a88   0x00000098   Code   RO         1438    i.dma_flexible_config  at32f403a_407_dma.o
-    0x08000b20   0x08000b20   0x0000005c   Code   RO         1439    i.dma_init          at32f403a_407_dma.o
-    0x08000b7c   0x08000b7c   0x00000012   Code   RO         1440    i.dma_interrupt_enable  at32f403a_407_dma.o
-    0x08000b8e   0x08000b8e   0x00000002   PAD
-    0x08000b90   0x08000b90   0x0000002c   Code   RO         1441    i.dma_interrupt_flag_get  at32f403a_407_dma.o
-    0x08000bbc   0x08000bbc   0x00000070   Code   RO         1442    i.dma_reset         at32f403a_407_dma.o
-    0x08000c2c   0x08000c2c   0x00000016   Code   RO          992    i.gpio_default_para_init  at32f403a_407_gpio.o
-    0x08000c42   0x08000c42   0x000000a8   Code   RO          996    i.gpio_init         at32f403a_407_gpio.o
-    0x08000cea   0x08000cea   0x00000002   PAD
-    0x08000cec   0x08000cec   0x0000004c   Code   RO         1002    i.gpio_pin_remap_config  at32f403a_407_gpio.o
-    0x08000d38   0x08000d38   0x00000044   Code   RO            5    i.main              main.o
-    0x08000d7c   0x08000d7c   0x000000c8   Code   RO         1818    i.nvic_irq_enable   at32f403a_407_misc.o
-    0x08000e44   0x08000e44   0x00000028   Code   RO         1820    i.nvic_priority_group_config  at32f403a_407_misc.o
-    0x08000e6c   0x08000e6c   0x000000fc   Code   RO         1919    i.system_core_clock_update  system_at32f403a_407.o
-    0x08000f68   0x08000f68   0x00000028   Code   RO         1823    i.systick_clock_source_config  at32f403a_407_misc.o
-    0x08000f90   0x08000f90   0x00000010   Code   RO          635    i.tmr_base_init     at32f403a_407_tmr.o
-    0x08000fa0   0x08000fa0   0x0000000a   Code   RO          644    i.tmr_clock_source_div_set  at32f403a_407_tmr.o
-    0x08000faa   0x08000faa   0x0000000a   Code   RO          645    i.tmr_cnt_dir_set   at32f403a_407_tmr.o
-    0x08000fb4   0x08000fb4   0x0000000a   Code   RO          646    i.tmr_counter_enable  at32f403a_407_tmr.o
-    0x08000fbe   0x08000fbe   0x0000000a   Code   RO          680    i.tmr_period_buffer_enable  at32f403a_407_tmr.o
-    0x08000fc8   0x08000fc8   0x0000000a   Code   RO          683    i.tmr_primary_mode_select  at32f403a_407_tmr.o
-    0x08000fd2   0x08000fd2   0x0000000a   Code   RO          685    i.tmr_repetition_counter_set  at32f403a_407_tmr.o
-    0x08000fdc   0x08000fdc   0x0000000a   Code   RO          688    i.tmr_sub_sync_mode_set  at32f403a_407_tmr.o
-    0x08000fe6   0x08000fe6   0x00000002   PAD
-    0x08000fe8   0x08000fe8   0x000000cc   Code   RO          321    i.wk_adc1_init      wk_adc.o
-    0x080010b4   0x080010b4   0x00000010   Code   RO          297    i.wk_debug_config   wk_debug.o
-    0x080010c4   0x080010c4   0x0000005c   Code   RO          369    i.wk_dma1_channel1_init  wk_dma.o
-    0x08001120   0x08001120   0x00000008   Code   RO          370    i.wk_dma_channel_config  wk_dma.o
-    0x08001128   0x08001128   0x000000ca   Code   RO          125    i.wk_nvic_config    at32f403a_407_wk_config.o
-    0x080011f2   0x080011f2   0x00000002   PAD
-    0x080011f4   0x080011f4   0x00000038   Code   RO          126    i.wk_periph_clock_config  at32f403a_407_wk_config.o
-    0x0800122c   0x0800122c   0x00000098   Code   RO          127    i.wk_system_clock_config  at32f403a_407_wk_config.o
-    0x080012c4   0x080012c4   0x00000044   Code   RO          260    i.wk_timebase_init  wk_system.o
-    0x08001308   0x08001308   0x0000004c   Code   RO          345    i.wk_tmr1_init      wk_tmr.o
-    0x08001354   0x08001354   0x0000000a   Code   RO         2043    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x0800135e   0x0800135e   0x00000028   Data   RO          435    .constdata          at32f403a_407_crm.o
-    0x08001386   0x08001386   0x00000010   Data   RO         1920    .constdata          system_at32f403a_407.o
-    0x08001396   0x08001396   0x00000002   PAD
-    0x08001398   0x08001398   0x00000020   Data   RO         2113    Region$$Table       anon$$obj.o
+    0x080003f8   0x080003f8   0x0000005c   Code   RO            4    i.adc1_dma1_usr_cb  main.o
+    0x08000454   0x08000454   0x0000002c   Code   RO         1210    i.adc_base_config   at32f403a_407_adc.o
+    0x08000480   0x08000480   0x0000000e   Code   RO         1211    i.adc_base_default_para_init  at32f403a_407_adc.o
+    0x0800048e   0x0800048e   0x0000000c   Code   RO         1212    i.adc_calibration_init  at32f403a_407_adc.o
+    0x0800049a   0x0800049a   0x00000012   Code   RO         1213    i.adc_calibration_init_status_get  at32f403a_407_adc.o
+    0x080004ac   0x080004ac   0x0000000c   Code   RO         1214    i.adc_calibration_start  at32f403a_407_adc.o
+    0x080004b8   0x080004b8   0x00000012   Code   RO         1215    i.adc_calibration_status_get  at32f403a_407_adc.o
+    0x080004ca   0x080004ca   0x00000002   PAD
+    0x080004cc   0x080004cc   0x00000014   Code   RO         1216    i.adc_combine_mode_select  at32f403a_407_adc.o
+    0x080004e0   0x080004e0   0x0000000a   Code   RO         1218    i.adc_dma_mode_enable  at32f403a_407_adc.o
+    0x080004ea   0x080004ea   0x0000000a   Code   RO         1219    i.adc_enable        at32f403a_407_adc.o
+    0x080004f4   0x080004f4   0x000000a8   Code   RO         1224    i.adc_ordinary_channel_set  at32f403a_407_adc.o
+    0x0800059c   0x0800059c   0x00000034   Code   RO         1226    i.adc_ordinary_conversion_trigger_set  at32f403a_407_adc.o
+    0x080005d0   0x080005d0   0x0000000a   Code   RO         1228    i.adc_ordinary_part_mode_enable  at32f403a_407_adc.o
+    0x080005da   0x080005da   0x00000002   PAD
+    0x080005dc   0x080005dc   0x00000064   Code   RO         1240    i.adc_reset         at32f403a_407_adc.o
+    0x08000640   0x08000640   0x00000020   Code   RO          405    i.crm_adc_clock_div_set  at32f403a_407_crm.o
+    0x08000660   0x08000660   0x00000014   Code   RO          406    i.crm_ahb_div_set   at32f403a_407_crm.o
+    0x08000674   0x08000674   0x00000014   Code   RO          407    i.crm_apb1_div_set  at32f403a_407_crm.o
+    0x08000688   0x08000688   0x00000014   Code   RO          408    i.crm_apb2_div_set  at32f403a_407_crm.o
+    0x0800069c   0x0800069c   0x00000028   Code   RO          409    i.crm_auto_step_mode_enable  at32f403a_407_crm.o
+    0x080006c4   0x080006c4   0x00000060   Code   RO          415    i.crm_clock_source_enable  at32f403a_407_crm.o
+    0x08000724   0x08000724   0x00000130   Code   RO          416    i.crm_clocks_freq_get  at32f403a_407_crm.o
+    0x08000854   0x08000854   0x00000030   Code   RO          418    i.crm_flag_get      at32f403a_407_crm.o
+    0x08000884   0x08000884   0x0000002e   Code   RO          421    i.crm_hext_stable_wait  at32f403a_407_crm.o
+    0x080008b2   0x080008b2   0x00000002   PAD
+    0x080008b4   0x080008b4   0x00000044   Code   RO          429    i.crm_periph_clock_enable  at32f403a_407_crm.o
+    0x080008f8   0x080008f8   0x00000044   Code   RO          430    i.crm_periph_reset  at32f403a_407_crm.o
+    0x0800093c   0x0800093c   0x0000007c   Code   RO          432    i.crm_pll_config    at32f403a_407_crm.o
+    0x080009b8   0x080009b8   0x00000058   Code   RO          433    i.crm_reset         at32f403a_407_crm.o
+    0x08000a10   0x08000a10   0x0000003c   Code   RO          436    i.crm_sysclk_switch  at32f403a_407_crm.o
+    0x08000a4c   0x08000a4c   0x00000010   Code   RO          437    i.crm_sysclk_switch_status_get  at32f403a_407_crm.o
+    0x08000a5c   0x08000a5c   0x0000000a   Code   RO         1438    i.dma_channel_enable  at32f403a_407_dma.o
+    0x08000a66   0x08000a66   0x00000018   Code   RO         1441    i.dma_default_para_init  at32f403a_407_dma.o
+    0x08000a7e   0x08000a7e   0x00000002   PAD
+    0x08000a80   0x08000a80   0x00000020   Code   RO         1442    i.dma_flag_clear    at32f403a_407_dma.o
+    0x08000aa0   0x08000aa0   0x00000098   Code   RO         1444    i.dma_flexible_config  at32f403a_407_dma.o
+    0x08000b38   0x08000b38   0x0000005c   Code   RO         1445    i.dma_init          at32f403a_407_dma.o
+    0x08000b94   0x08000b94   0x00000012   Code   RO         1446    i.dma_interrupt_enable  at32f403a_407_dma.o
+    0x08000ba6   0x08000ba6   0x00000002   PAD
+    0x08000ba8   0x08000ba8   0x0000002c   Code   RO         1447    i.dma_interrupt_flag_get  at32f403a_407_dma.o
+    0x08000bd4   0x08000bd4   0x00000070   Code   RO         1448    i.dma_reset         at32f403a_407_dma.o
+    0x08000c44   0x08000c44   0x00000016   Code   RO          998    i.gpio_default_para_init  at32f403a_407_gpio.o
+    0x08000c5a   0x08000c5a   0x000000a8   Code   RO         1002    i.gpio_init         at32f403a_407_gpio.o
+    0x08000d02   0x08000d02   0x00000002   PAD
+    0x08000d04   0x08000d04   0x0000004c   Code   RO         1008    i.gpio_pin_remap_config  at32f403a_407_gpio.o
+    0x08000d50   0x08000d50   0x00000098   Code   RO            5    i.main              main.o
+    0x08000de8   0x08000de8   0x000000c8   Code   RO         1824    i.nvic_irq_enable   at32f403a_407_misc.o
+    0x08000eb0   0x08000eb0   0x00000028   Code   RO         1826    i.nvic_priority_group_config  at32f403a_407_misc.o
+    0x08000ed8   0x08000ed8   0x000000fc   Code   RO         1925    i.system_core_clock_update  system_at32f403a_407.o
+    0x08000fd4   0x08000fd4   0x00000028   Code   RO         1829    i.systick_clock_source_config  at32f403a_407_misc.o
+    0x08000ffc   0x08000ffc   0x00000010   Code   RO          641    i.tmr_base_init     at32f403a_407_tmr.o
+    0x0800100c   0x0800100c   0x0000000a   Code   RO          650    i.tmr_clock_source_div_set  at32f403a_407_tmr.o
+    0x08001016   0x08001016   0x0000000a   Code   RO          651    i.tmr_cnt_dir_set   at32f403a_407_tmr.o
+    0x08001020   0x08001020   0x0000000a   Code   RO          652    i.tmr_counter_enable  at32f403a_407_tmr.o
+    0x0800102a   0x0800102a   0x0000000a   Code   RO          686    i.tmr_period_buffer_enable  at32f403a_407_tmr.o
+    0x08001034   0x08001034   0x0000000a   Code   RO          689    i.tmr_primary_mode_select  at32f403a_407_tmr.o
+    0x0800103e   0x0800103e   0x0000000a   Code   RO          691    i.tmr_repetition_counter_set  at32f403a_407_tmr.o
+    0x08001048   0x08001048   0x0000000a   Code   RO          694    i.tmr_sub_sync_mode_set  at32f403a_407_tmr.o
+    0x08001052   0x08001052   0x00000002   PAD
+    0x08001054   0x08001054   0x000000a8   Code   RO          321    i.wk_adc1_init      wk_adc.o
+    0x080010fc   0x080010fc   0x00000098   Code   RO          322    i.wk_adc2_init      wk_adc.o
+    0x08001194   0x08001194   0x00000010   Code   RO          297    i.wk_debug_config   wk_debug.o
+    0x080011a4   0x080011a4   0x00000060   Code   RO          351    i.wk_dma1_channel1_init  wk_dma.o
+    0x08001204   0x08001204   0x00000008   Code   RO          352    i.wk_dma_channel_config  wk_dma.o
+    0x0800120c   0x0800120c   0x000000ca   Code   RO          125    i.wk_nvic_config    at32f403a_407_wk_config.o
+    0x080012d6   0x080012d6   0x00000002   PAD
+    0x080012d8   0x080012d8   0x00000044   Code   RO          126    i.wk_periph_clock_config  at32f403a_407_wk_config.o
+    0x0800131c   0x0800131c   0x00000098   Code   RO          127    i.wk_system_clock_config  at32f403a_407_wk_config.o
+    0x080013b4   0x080013b4   0x00000044   Code   RO          260    i.wk_timebase_init  wk_system.o
+    0x080013f8   0x080013f8   0x0000004c   Code   RO          381    i.wk_tmr1_init      wk_tmr.o
+    0x08001444   0x08001444   0x0000000a   Code   RO         2049    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x0800144e   0x0800144e   0x00000028   Data   RO          441    .constdata          at32f403a_407_crm.o
+    0x08001476   0x08001476   0x00000010   Data   RO         1926    .constdata          system_at32f403a_407.o
+    0x08001486   0x08001486   0x00000002   PAD
+    0x08001488   0x08001488   0x00000020   Data   RO         2119    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080013b8, Size: 0x00000970, Max: 0x00018000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x080014a8, Size: 0x00000978, Max: 0x00018000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x080013b8   0x00000006   Data   RW            7    .data               main.o
-    0x20000006   0x080013be   0x00000002   PAD
-    0x20000008   0x080013c0   0x00000004   Data   RW          261    .data               wk_system.o
-    0x2000000c   0x080013c4   0x00000004   Data   RW         1921    .data               system_at32f403a_407.o
-    0x20000010        -       0x00000300   Zero   RW            6    .bss                main.o
-    0x20000310        -       0x00000060   Zero   RW         1985    .bss                c_w.l(libspace.o)
-    0x20000370        -       0x00000200   Zero   RW         1909    HEAP                startup_at32f403a_407.o
-    0x20000570        -       0x00000400   Zero   RW         1908    STACK               startup_at32f403a_407.o
+    0x20000000   0x080014a8   0x0000000c   Data   RW            7    .data               main.o
+    0x2000000c   0x080014b4   0x00000004   Data   RW          261    .data               wk_system.o
+    0x20000010   0x080014b8   0x00000004   Data   RW         1927    .data               system_at32f403a_407.o
+    0x20000014        -       0x00000300   Zero   RW            6    .bss                main.o
+    0x20000314        -       0x00000060   Zero   RW         1991    .bss                c_w.l(libspace.o)
+    0x20000374   0x080014bc   0x00000004   PAD
+    0x20000378        -       0x00000200   Zero   RW         1915    HEAP                startup_at32f403a_407.o
+    0x20000578        -       0x00000400   Zero   RW         1914    STACK               startup_at32f403a_407.o
 
 
 ==============================================================================
@@ -1189,20 +1203,20 @@ Image component sizes
         48          0          0          0          0       4921   at32f403a_407_int.o
        280         18          0          0          0      32724   at32f403a_407_misc.o
         86          0          0          0          0       5372   at32f403a_407_tmr.o
-       530         24          0          0          0      33454   at32f403a_407_wk_config.o
-       136         26          0          6        768      64131   main.o
+       542         26          0          0          0      33458   at32f403a_407_wk_config.o
+       244         32          0         12        768      64311   main.o
         64         26        388          0       1536        840   startup_at32f403a_407.o
        364         42         16          4          0       2272   system_at32f403a_407.o
-       204         10          0          0          0        647   wk_adc.o
+       320         18          0          0          0       1246   wk_adc.o
         16          4          0          0          0        494   wk_debug.o
-       100          6          0          0          0       1524   wk_dma.o
+       104          6          0          0          0       1524   wk_dma.o
         68          8          0          4          0       1216   wk_system.o
         76          4          0          0          0        515   wk_tmr.o
 
     ----------------------------------------------------------------------
-      4278        344        478         16       2304     175208   Object Totals
+      4518        360        478         20       2304     175991   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        18          0          2          2          0          0   (incl. Padding)
+        18          0          2          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1231,8 +1245,8 @@ Image component sizes
         10          0          0          0          0        116   fpinit.o
 
     ----------------------------------------------------------------------
-       292         16          0          0         96        700   Library Totals
-         6          0          0          0          0          0   (incl. Padding)
+       292         16          0          0        100        700   Library Totals
+         6          0          0          0          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1242,7 +1256,7 @@ Image component sizes
         10          0          0          0          0        116   fz_wm.l
 
     ----------------------------------------------------------------------
-       292         16          0          0         96        700   Library Totals
+       292         16          0          0        100        700   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -1251,15 +1265,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      4570        360        478         16       2400     168752   Grand Totals
-      4570        360        478         16       2400     168752   ELF Image Totals
-      4570        360        478         16          0          0   ROM Totals
+      4810        376        478         20       2404     169435   Grand Totals
+      4810        376        478         20       2404     169435   ELF Image Totals
+      4810        376        478         20          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 5048 (   4.93kB)
-    Total RW  Size (RW Data + ZI Data)              2416 (   2.36kB)
-    Total ROM Size (Code + RO Data + RW Data)       5064 (   4.95kB)
+    Total RO  Size (Code + RO Data)                 5288 (   5.16kB)
+    Total RW  Size (RW Data + ZI Data)              2424 (   2.37kB)
+    Total ROM Size (Code + RO Data + RW Data)       5308 (   5.18kB)
 
 ==============================================================================
 

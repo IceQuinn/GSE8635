@@ -14,6 +14,7 @@
             <ModeSub name="IN1" value="TRUE"/>
         </Mode>
         <Parameters>
+            <ParametersSub name="Mode" value="ADC_ORDINARY_SMLT_ONLY_MODE"/>
             <ParametersSub name="OrdinaryTriggerSource" value="ADC12_ORDINARY_TRIG_TMR1TRGOUT"/>
             <ParametersSub name="NbrOfOrdinarySequence" value="2"/>
             <ParametersSub name="Channel_OrdinarySequence_1" value="ADC_CHANNEL_0"/>
@@ -24,6 +25,20 @@
             <ParametersSub name="SamplingRate_OrdinarySequence_2" value="1.000"/>
         </Parameters>
     </ADC1>
+    <ADC2>
+        <Mode>
+            <ModeSub name="IN4" value="TRUE"/>
+            <ModeSub name="IN5" value="TRUE"/>
+        </Mode>
+        <Parameters>
+            <ParametersSub name="OrdinaryTriggerSource" value="ADC12_ORDINARY_TRIG_SOFTWARE"/>
+            <ParametersSub name="NbrOfOrdinarySequence" value="2"/>
+            <ParametersSub name="Channel_OrdinarySequence_1" value="ADC_CHANNEL_4"/>
+            <ParametersSub name="SamplingRate_OrdinarySequence_1" value="1.000"/>
+            <ParametersSub name="Channel_OrdinarySequence_2" value="ADC_CHANNEL_5"/>
+            <ParametersSub name="SamplingRate_OrdinarySequence_2" value="1.000"/>
+        </Parameters>
+    </ADC2>
     <CRM>
         <Mode>
             <ModeSub name="HEXT" value="HEXT-External-Oscillator"/>
@@ -53,10 +68,10 @@
         </Parameters>
     </TMR1>
     <DMA>
-        <ADC1>
+        <ADC1_ADC2>
             <ParametersSub name="Instance" value="DMA1_Channel1"/>
             <ParametersSub name="Interrupt_FDT" value="ENABLE"/>
-        </ADC1>
+        </ADC1_ADC2>
     </DMA>
     <NVIC>
         <SysTick_Handler>1;15;0;0;0;1</SysTick_Handler>
@@ -93,6 +108,8 @@
         <PinSub pinname="HEXT_OUT" signalname="CRM_HEXT_OUT" signaltype="2"/>
         <PinSub pinname="PA0" signalname="ADC1_IN0" signaltype="3"/>
         <PinSub pinname="PA1" signalname="ADC1_IN1" signaltype="2"/>
+        <PinSub pinname="PA4" signalname="ADC2_IN4" signaltype="2"/>
+        <PinSub pinname="PA5" signalname="ADC2_IN5" signaltype="2"/>
         <PinSub pinname="PA13" signalname="DEBUG_JTMS_SWDIO" signaltype="2"/>
         <PinSub pinname="PA14" signalname="DEBUG_JTCK_SWCLK" signaltype="2"/>
     </PINInfo>
@@ -120,6 +137,7 @@
         <RankSub RankNum="8" FixPosFlag="TRUE" FuncName="wk_timebase_init" InstanceName="SYSTEM" CodeSection="config timebase" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="12" FixPosFlag="FALSE" FuncName="wk_adc1_init" InstanceName="ADC1" CodeSection="adc1 function" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="14" FixPosFlag="FALSE" FuncName="wk_dma1_channel1_init" InstanceName="DMA1_Channel1" CodeSection="dma1_channel1_init" MainDoNotCallFlag="FALSE"/>
+        <RankSub RankNum="11" FixPosFlag="FALSE" FuncName="wk_adc2_init" InstanceName="ADC2" CodeSection="adc2 function" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="56" FixPosFlag="FALSE" FuncName="wk_tmr1_init" InstanceName="TMR1" CodeSection="tmr1 function" MainDoNotCallFlag="FALSE"/>
     </FunctionRankInfo>
 </Root>

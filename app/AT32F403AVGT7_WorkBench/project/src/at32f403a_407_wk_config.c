@@ -153,6 +153,9 @@ void wk_periph_clock_config(void)
   /* enable adc1 periph clock */
   crm_periph_clock_enable(CRM_ADC1_PERIPH_CLOCK, TRUE);
 
+  /* enable adc2 periph clock */
+  crm_periph_clock_enable(CRM_ADC2_PERIPH_CLOCK, TRUE);
+
   /* enable tmr1 periph clock */
   crm_periph_clock_enable(CRM_TMR1_PERIPH_CLOCK, TRUE);
 }

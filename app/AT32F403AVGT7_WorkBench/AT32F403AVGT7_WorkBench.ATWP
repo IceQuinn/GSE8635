@@ -110,11 +110,11 @@
     </NVIC>
     <ClockConfiguration>
         <rtcsel>0</rtcsel>
-        <hext>12.000000</hext>
+        <hext>8.000000</hext>
         <hextdiv>2</hextdiv>
         <pllhextdiv>0</pllhextdiv>
         <pllrcs>0</pllrcs>
-        <pllmult>20</pllmult>
+        <pllmult>30</pllmult>
         <sclkselect>1</sclkselect>
         <ahbdiv>1</ahbdiv>
         <apb1div>2</apb1div>

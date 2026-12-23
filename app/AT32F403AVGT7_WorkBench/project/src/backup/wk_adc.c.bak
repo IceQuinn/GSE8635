@@ -215,6 +215,12 @@ void wk_adc3_init(void)
   
   adc_enable(ADC3, TRUE);
   
+  /* adc calibration-------------------------------------------------------- */
+  adc_calibration_init(ADC3);
+  while(adc_calibration_init_status_get(ADC3));
+  adc_calibration_start(ADC3);
+  while(adc_calibration_status_get(ADC3));
+
   /* add user code begin adc3_init 3 */
 
   /* add user code end adc3_init 3 */

@@ -58,7 +58,7 @@ struct adc_once_temp_str
   uint16_t sample_bit_flg;
   uint16_t sample_buf[ADC_SAMPLE_CHANNAL];
 };
-struct adc_once_temp_str adc_once_temp = {0, {0}};
+volatile struct adc_once_temp_str adc_once_temp = {0, {0}};
 /* add user code end private variables */
 
 /* private function prototypes --------------------------------------------*/
@@ -87,8 +87,8 @@ void adc12_dma1_usr_cb(void)
     adc1_sample_buf[1][adc1_sample_index] = adc_once_temp.sample_buf[1]; /* ADC1_IN1 (PA1) */
     adc1_sample_buf[2][adc1_sample_index] = adc_once_temp.sample_buf[2]; /* ADC2_IN4 (PA4) */
     adc1_sample_buf[3][adc1_sample_index] = adc_once_temp.sample_buf[3]; /* ADC2_IN5 (PA5) */
-    adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN0 (PA0) */
-    adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN1 (PA1) */
+    adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN10 (PC0) */
+    adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN11 (PC1) */
 
     adc1_sample_index++;
     if(adc1_sample_index >= ADC1_SAMPLE_NUM)
@@ -120,8 +120,8 @@ void adc3_dma1_usr_cb(void)
 
   adc_once_temp.sample_buf[4] = word0;
   adc_once_temp.sample_buf[5] = word1;
-  adc_once_temp.sample_bit_flg |= 1 << 4; /* ADC3_IN0 (PA0) */
-  adc_once_temp.sample_bit_flg |= 1 << 5; /* ADC3_IN1 (PA1) */
+  adc_once_temp.sample_bit_flg |= 1 << 4; /* ADC3_IN10 (PC0) */
+  adc_once_temp.sample_bit_flg |= 1 << 5; /* ADC3_IN11 (PC1) */
 
   if(adc_once_temp.sample_bit_flg == 0x03F)
   {
@@ -130,8 +130,8 @@ void adc3_dma1_usr_cb(void)
     adc1_sample_buf[1][adc1_sample_index] = adc_once_temp.sample_buf[1]; /* ADC1_IN1 (PA1) */
     adc1_sample_buf[2][adc1_sample_index] = adc_once_temp.sample_buf[2]; /* ADC2_IN4 (PA4) */
     adc1_sample_buf[3][adc1_sample_index] = adc_once_temp.sample_buf[3]; /* ADC2_IN5 (PA5) */
-    adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN0 (PA0) */
-    adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN1 (PA1) */
+    adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN10 (PC0) */
+    adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN11 (PC1) */
 
     adc1_sample_index++;
     if(adc1_sample_index >= ADC1_SAMPLE_NUM)

@@ -39,6 +39,22 @@
             <ParametersSub name="SamplingRate_OrdinarySequence_2" value="1.000"/>
         </Parameters>
     </ADC2>
+    <ADC3>
+        <Mode>
+            <ModeSub name="IN10" value="TRUE"/>
+            <ModeSub name="IN11" value="TRUE"/>
+        </Mode>
+        <Parameters>
+            <ParametersSub name="OrdinaryTriggerSource" value="ADC3_ORDINARY_TRIG_TMR1TRGOUT"/>
+            <ParametersSub name="NbrOfOrdinarySequence" value="2"/>
+            <ParametersSub name="Channel_OrdinarySequence_1" value="ADC_CHANNEL_10"/>
+            <ParametersSub name="SamplingTime_OrdinarySequence_1" value="ADC_SAMPLETIME_7_5"/>
+            <ParametersSub name="SamplingRate_OrdinarySequence_1" value="1.000"/>
+            <ParametersSub name="Channel_OrdinarySequence_2" value="ADC_CHANNEL_11"/>
+            <ParametersSub name="SamplingTime_OrdinarySequence_2" value="ADC_SAMPLETIME_7_5"/>
+            <ParametersSub name="SamplingRate_OrdinarySequence_2" value="1.000"/>
+        </Parameters>
+    </ADC3>
     <CRM>
         <Mode>
             <ModeSub name="HEXT" value="HEXT-External-Oscillator"/>
@@ -72,17 +88,23 @@
             <ParametersSub name="Instance" value="DMA1_Channel1"/>
             <ParametersSub name="Interrupt_FDT" value="ENABLE"/>
         </ADC1_ADC2>
+        <ADC3>
+            <ParametersSub name="Instance" value="DMA1_Channel2"/>
+            <ParametersSub name="Interrupt_FDT" value="ENABLE"/>
+        </ADC3>
     </DMA>
     <NVIC>
         <SysTick_Handler>1;15;0;0;0;1</SysTick_Handler>
         <FLASH_IRQHandler>0;0;0;0;0;0</FLASH_IRQHandler>
         <CRM_IRQHandler>0;0;0;0;0;0</CRM_IRQHandler>
         <DMA1_Channel1_IRQHandler>1;0;0;0;0;1</DMA1_Channel1_IRQHandler>
+        <DMA1_Channel2_IRQHandler>1;0;0;0;0;1</DMA1_Channel2_IRQHandler>
         <ADC1_2_IRQHandler>0;0;0;0;0;0</ADC1_2_IRQHandler>
         <TMR1_BRK_TMR9_IRQHandler>0;0;0;0;0;0</TMR1_BRK_TMR9_IRQHandler>
         <TMR1_OVF_TMR10_IRQHandler>0;0;0;0;0;0</TMR1_OVF_TMR10_IRQHandler>
         <TMR1_TRG_HALL_TMR11_IRQHandler>0;0;0;0;0;0</TMR1_TRG_HALL_TMR11_IRQHandler>
         <TMR1_CH_IRQHandler>0;0;0;0;0;0</TMR1_CH_IRQHandler>
+        <ADC3_IRQHandler>0;0;0;0;0;0</ADC3_IRQHandler>
     </NVIC>
     <ClockConfiguration>
         <rtcsel>0</rtcsel>
@@ -106,6 +128,8 @@
     <PINInfo>
         <PinSub pinname="HEXT_IN" signalname="CRM_HEXT_IN" signaltype="2"/>
         <PinSub pinname="HEXT_OUT" signalname="CRM_HEXT_OUT" signaltype="2"/>
+        <PinSub pinname="PC0" signalname="ADC3_IN10" signaltype="2"/>
+        <PinSub pinname="PC1" signalname="ADC3_IN11" signaltype="2"/>
         <PinSub pinname="PA0" signalname="ADC1_IN0" signaltype="3"/>
         <PinSub pinname="PA1" signalname="ADC1_IN1" signaltype="2"/>
         <PinSub pinname="PA4" signalname="ADC2_IN4" signaltype="2"/>
@@ -137,7 +161,9 @@
         <RankSub RankNum="8" FixPosFlag="TRUE" FuncName="wk_timebase_init" InstanceName="SYSTEM" CodeSection="config timebase" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="12" FixPosFlag="FALSE" FuncName="wk_adc1_init" InstanceName="ADC1" CodeSection="adc1 function" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="11" FixPosFlag="FALSE" FuncName="wk_adc2_init" InstanceName="ADC2" CodeSection="adc2 function" MainDoNotCallFlag="FALSE"/>
+        <RankSub RankNum="13" FixPosFlag="FALSE" FuncName="wk_adc3_init" InstanceName="ADC3" CodeSection="adc3 function" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="14" FixPosFlag="FALSE" FuncName="wk_dma1_channel1_init" InstanceName="DMA1_Channel1" CodeSection="dma1_channel1_init" MainDoNotCallFlag="FALSE"/>
+        <RankSub RankNum="15" FixPosFlag="FALSE" FuncName="wk_dma1_channel2_init" InstanceName="DMA1_Channel2" CodeSection="dma1_channel2_init" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="56" FixPosFlag="FALSE" FuncName="wk_tmr1_init" InstanceName="TMR1" CodeSection="tmr1 function" MainDoNotCallFlag="FALSE"/>
     </FunctionRankInfo>
 </Root>

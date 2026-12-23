@@ -150,6 +150,9 @@ void wk_periph_clock_config(void)
   /* enable gpioa periph clock */
   crm_periph_clock_enable(CRM_GPIOA_PERIPH_CLOCK, TRUE);
 
+  /* enable gpioc periph clock */
+  crm_periph_clock_enable(CRM_GPIOC_PERIPH_CLOCK, TRUE);
+
   /* enable adc1 periph clock */
   crm_periph_clock_enable(CRM_ADC1_PERIPH_CLOCK, TRUE);
 
@@ -158,6 +161,9 @@ void wk_periph_clock_config(void)
 
   /* enable tmr1 periph clock */
   crm_periph_clock_enable(CRM_TMR1_PERIPH_CLOCK, TRUE);
+
+  /* enable adc3 periph clock */
+  crm_periph_clock_enable(CRM_ADC3_PERIPH_CLOCK, TRUE);
 }
 
 /**
@@ -177,6 +183,7 @@ void wk_nvic_config(void)
   NVIC_SetPriority(PendSV_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 0, 0));
   NVIC_SetPriority(SysTick_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 15, 0));
   nvic_irq_enable(DMA1_Channel1_IRQn, 0, 0);
+  nvic_irq_enable(DMA1_Channel2_IRQn, 0, 0);
 }
 
 /* add user code begin 1 */

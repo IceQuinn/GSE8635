@@ -33,6 +33,7 @@
 /* private define ------------------------------------------------------------*/
 /* add user code begin private define */
 #define ADC1_ONEC_SAMPLE_NUM             2
+#define ADC3_ONEC_SAMPLE_NUM             2
 
 #define ADC_SAMPLE_CHANNAL               6
 #define ADC1_SAMPLE_NUM                  64
@@ -49,29 +50,102 @@ volatile uint16_t adc1_sample_buf[ADC_SAMPLE_CHANNAL][ADC1_SAMPLE_NUM] = {0};
 volatile uint8_t adc1_sample_index = 0;
 
 volatile uint32_t adc1_onec_sample_buf[ADC1_ONEC_SAMPLE_NUM] = {0};
-
+volatile uint16_t adc3_onec_sample_buf[ADC3_ONEC_SAMPLE_NUM] = {0};
+// 临时采样缓冲器，从DMA传输种获取后，存到adc_once_sample_buf中，6通道采完后再将数据存入adc1_sample_buf中
+volatile uint16_t adc_once_sample_buf[2][ADC_SAMPLE_CHANNAL] = {0};
+struct adc_once_temp_str
+{
+  uint16_t sample_bit_flg;
+  uint16_t sample_buf[ADC_SAMPLE_CHANNAL];
+};
+struct adc_once_temp_str adc_once_temp = {0, {0}};
 /* add user code end private variables */
 
 /* private function prototypes --------------------------------------------*/
 /* add user code begin function prototypes */
-void adc1_dma1_usr_cb(void)
+void adc12_dma1_usr_cb(void)
 {
+
   uint32_t word0 = adc1_onec_sample_buf[0];
   uint32_t word1 = adc1_onec_sample_buf[1];
 
-  /* ADC1: low 16 bits of each word */
-  adc1_sample_buf[0][adc1_sample_index] = (uint16_t)(word0 & 0xFFFFU);   /* ADC1_IN0 (PA0) */
-  adc1_sample_buf[1][adc1_sample_index] = (uint16_t)(word1 & 0xFFFFU);   /* ADC1_IN1 (PA1) */
+  adc_once_temp.sample_buf[0] = (uint16_t)(word0 & 0xFFFFU);   /* ADC1_IN0 (PA0) */
+  adc_once_temp.sample_buf[1] = (uint16_t)(word1 & 0xFFFFU);   /* ADC1_IN1 (PA1) */
 
-  /* ADC2: high 16 bits of each word */
-  adc1_sample_buf[2][adc1_sample_index] = (uint16_t)(word0 >> 16);       /* ADC2_IN4 (PA4) */
-  adc1_sample_buf[3][adc1_sample_index] = (uint16_t)(word1 >> 16);       /* ADC2_IN5 (PA5) */
+  adc_once_temp.sample_buf[2] = (uint16_t)(word0 >> 16);       /* ADC2_IN4 (PA4) */
+  adc_once_temp.sample_buf[3] = (uint16_t)(word1 >> 16);       /* ADC2_IN5 (PA5) */
 
-  adc1_sample_index++;
-  if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+  adc_once_temp.sample_bit_flg |= 1 << 0; /* ADC1_IN0 (PA0) */
+  adc_once_temp.sample_bit_flg |= 1 << 1; /* ADC1_IN1 (PA1) */
+  adc_once_temp.sample_bit_flg |= 1 << 2; /* ADC2_IN4 (PA4) */
+  adc_once_temp.sample_bit_flg |= 1 << 3; /* ADC2_IN5 (PA5) */
+
+  if(adc_once_temp.sample_bit_flg == 0x03F)
   {
-    adc1_sample_index = 0;
+    // 6通道采样完成，将数据存入adc1_sample_buf中
+    adc1_sample_buf[0][adc1_sample_index] = adc_once_temp.sample_buf[0]; /* ADC1_IN0 (PA0) */
+    adc1_sample_buf[1][adc1_sample_index] = adc_once_temp.sample_buf[1]; /* ADC1_IN1 (PA1) */
+    adc1_sample_buf[2][adc1_sample_index] = adc_once_temp.sample_buf[2]; /* ADC2_IN4 (PA4) */
+    adc1_sample_buf[3][adc1_sample_index] = adc_once_temp.sample_buf[3]; /* ADC2_IN5 (PA5) */
+    adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN0 (PA0) */
+    adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN1 (PA1) */
+
+    adc1_sample_index++;
+    if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+    {
+      adc1_sample_index = 0;
+    }
+    adc_once_temp.sample_bit_flg = 0;
   }
+
+  // /* ADC1: low 16 bits of each word */
+  // adc1_sample_buf[0][adc1_sample_index] = (uint16_t)(word0 & 0xFFFFU);   /* ADC1_IN0 (PA0) */
+  // adc1_sample_buf[1][adc1_sample_index] = (uint16_t)(word1 & 0xFFFFU);   /* ADC1_IN1 (PA1) */
+
+  // /* ADC2: high 16 bits of each word */
+  // adc1_sample_buf[2][adc1_sample_index] = (uint16_t)(word0 >> 16);       /* ADC2_IN4 (PA4) */
+  // adc1_sample_buf[3][adc1_sample_index] = (uint16_t)(word1 >> 16);       /* ADC2_IN5 (PA5) */
+
+  // adc1_sample_index++;
+  // if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+  // {
+  //   adc1_sample_index = 0;
+  // }
+}
+
+void adc3_dma1_usr_cb(void)
+{
+  uint16_t word0 = adc3_onec_sample_buf[0];
+  uint16_t word1 = adc3_onec_sample_buf[1];
+
+  adc_once_temp.sample_buf[4] = word0;
+  adc_once_temp.sample_buf[5] = word1;
+  adc_once_temp.sample_bit_flg |= 1 << 4; /* ADC3_IN0 (PA0) */
+  adc_once_temp.sample_bit_flg |= 1 << 5; /* ADC3_IN1 (PA1) */
+
+  if(adc_once_temp.sample_bit_flg == 0x03F)
+  {
+    // 6通道采样完成，将数据存入adc1_sample_buf中
+    adc1_sample_buf[0][adc1_sample_index] = adc_once_temp.sample_buf[0]; /* ADC1_IN0 (PA0) */
+    adc1_sample_buf[1][adc1_sample_index] = adc_once_temp.sample_buf[1]; /* ADC1_IN1 (PA1) */
+    adc1_sample_buf[2][adc1_sample_index] = adc_once_temp.sample_buf[2]; /* ADC2_IN4 (PA4) */
+    adc1_sample_buf[3][adc1_sample_index] = adc_once_temp.sample_buf[3]; /* ADC2_IN5 (PA5) */
+    adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN0 (PA0) */
+    adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN1 (PA1) */
+
+    adc1_sample_index++;
+    if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+    {
+      adc1_sample_index = 0;
+    }
+    adc_once_temp.sample_bit_flg = 0;
+  }
+
+  // adc1_sample_index++;
+  // if(adc1_sample_index >= ADC1_SAMPLE_NUM)
+  // {
+  //   adc1_sample_index = 0;
+  // }
 }
 /* add user code end function prototypes */
 
@@ -113,16 +187,10 @@ int main(void)
 
   /* init adc2 function. */
   wk_adc2_init();
-  adc_calibration_init(ADC1);
-  while(adc_calibration_init_status_get(ADC1));
-  adc_calibration_start(ADC1);
-  while(adc_calibration_status_get(ADC1));
 
-  adc_calibration_init(ADC2);
-  while(adc_calibration_init_status_get(ADC2));
-  adc_calibration_start(ADC2);
-  while(adc_calibration_status_get(ADC2));
-  
+  /* init adc3 function. */
+  wk_adc3_init();
+
   /* init dma1 channel1 */
   wk_dma1_channel1_init();
   /* config dma channel transfer parameter */
@@ -133,6 +201,17 @@ int main(void)
                         DMA1_CHANNEL1_MEMORY_BASE_ADDR, 
                         DMA1_CHANNEL1_BUFFER_SIZE);
   dma_channel_enable(DMA1_CHANNEL1, TRUE);
+
+  /* init dma1 channel2 */
+  wk_dma1_channel2_init();
+  /* config dma channel transfer parameter */
+  /* user need to modify define values DMAx_CHANNELy_XXX_BASE_ADDR 
+     and DMAx_CHANNELy_BUFFER_SIZE in at32xxx_wk_config.h */
+  wk_dma_channel_config(DMA1_CHANNEL2, 
+                        (uint32_t)&ADC3->odt, 
+                        DMA1_CHANNEL2_MEMORY_BASE_ADDR, 
+                        DMA1_CHANNEL2_BUFFER_SIZE);
+  dma_channel_enable(DMA1_CHANNEL2, TRUE);
 
   /* init tmr1 function. */
   wk_tmr1_init();

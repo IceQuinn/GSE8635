@@ -51,6 +51,9 @@ extern "C" {
   /* init adc2 function. */
   void wk_adc2_init(void);
 
+  /* init adc3 function. */
+  void wk_adc3_init(void);
+
 /* add user code begin exported functions */
 
 /* add user code end exported functions */

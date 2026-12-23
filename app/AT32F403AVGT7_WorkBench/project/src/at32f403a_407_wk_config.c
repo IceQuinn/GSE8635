@@ -164,6 +164,12 @@ void wk_periph_clock_config(void)
 
   /* enable adc3 periph clock */
   crm_periph_clock_enable(CRM_ADC3_PERIPH_CLOCK, TRUE);
+
+  /* enable acc periph clock */
+  crm_periph_clock_enable(CRM_ACC_PERIPH_CLOCK, TRUE);
+
+  /* enable usb periph clock */
+  crm_periph_clock_enable(CRM_USB_PERIPH_CLOCK, TRUE);
 }
 
 /**

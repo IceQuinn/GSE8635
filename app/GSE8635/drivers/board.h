@@ -317,7 +317,7 @@ extern "C"
  *                 such as     #define HAL_HCD_MODULE_ENABLED
  *
  */
-
+#define BSP_USING_USBD
 /*#define BSP_USING_USBHOST*/
 
 /*-------------------------- USB HOST CONFIG END --------------------------*/

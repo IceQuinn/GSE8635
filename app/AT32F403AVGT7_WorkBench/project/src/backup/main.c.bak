@@ -110,6 +110,9 @@ int main(void)
   /* init adc1 function. */
   wk_adc1_init();
 
+  /* init adc2 function. */
+  wk_adc2_init();
+
   /* init dma1 channel1 */
   wk_dma1_channel1_init();
   /* config dma channel transfer parameter */
@@ -120,9 +123,6 @@ int main(void)
                         DMA1_CHANNEL1_MEMORY_BASE_ADDR, 
                         DMA1_CHANNEL1_BUFFER_SIZE);
   dma_channel_enable(DMA1_CHANNEL1, TRUE);
-
-  /* init adc2 function. */
-  wk_adc2_init();
 
   /* add user code begin 2 */
 

@@ -110,6 +110,7 @@ int main(void)
 
   /* init adc1 function. */
   wk_adc1_init();
+
   /* init adc2 function. */
   wk_adc2_init();
   adc_calibration_init(ADC1);
@@ -132,8 +133,6 @@ int main(void)
                         DMA1_CHANNEL1_MEMORY_BASE_ADDR, 
                         DMA1_CHANNEL1_BUFFER_SIZE);
   dma_channel_enable(DMA1_CHANNEL1, TRUE);
-
-
 
   /* init tmr1 function. */
   wk_tmr1_init();

@@ -226,9 +226,6 @@ void DMA1_Channel1_IRQHandler(void)
       adc1_dma1_usr_cb();
     /* handle full data transfer and clear flag */
     dma_flag_clear(DMA1_FDT1_FLAG);
-
-
-      
     /* add user code end DMA1_FDT1_FLAG */ 
   }
 

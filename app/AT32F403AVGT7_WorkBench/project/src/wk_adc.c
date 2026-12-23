@@ -81,9 +81,6 @@ void wk_adc1_init(void)
   
   adc_enable(ADC1, TRUE);
   
-  /* adc calibration-------------------------------------------------------- */
-
-
   /* add user code begin adc1_init 3 */
 
   /* add user code end adc1_init 3 */
@@ -146,9 +143,6 @@ void wk_adc2_init(void)
 
   adc_enable(ADC2, TRUE);
   
-  /* adc calibration-------------------------------------------------------- */
-
-
   /* add user code begin adc2_init 3 */
   adc_calibration_init(ADC1);
   while(adc_calibration_init_status_get(ADC1));

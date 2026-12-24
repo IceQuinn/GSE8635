@@ -20,6 +20,12 @@
 
 #ifdef RT_USB_DEVICE_CDC
 
+/* If defined, the VCOM is treated as connected without waiting for the host to
+ * assert DTR (SET_CONTROL_LINE_STATE bit0), so terminals that never send DTR
+ * (e.g. Xshell) can still communicate with the MCU. Undefine to restore the
+ * strict CDC behavior. */
+#define RT_VCOM_IGNORE_DTR
+
 #define VCOM_INTF_STR_INDEX 5
 #ifdef RT_VCOM_TX_TIMEOUT
 #define VCOM_TX_TIMEOUT      RT_VCOM_TX_TIMEOUT
@@ -328,6 +334,13 @@ static rt_err_t _ep_out_handler(ufunction_t func, rt_size_t size)
     RT_DEBUG_LOG(RT_DEBUG_USB, ("_ep_out_handler %d\n", size));
 
     data = (struct vcom*)func->user_data;
+#ifdef RT_VCOM_IGNORE_DTR
+    /* Any data coming from the host implies the host has opened the port. */
+    if (size > 0)
+    {
+        data->connected = RT_TRUE;
+    }
+#endif
     /* ensure serial is active */
     if((data->serial.parent.flag & RT_DEVICE_FLAG_ACTIVATED)
         && (data->serial.parent.open_flag & RT_DEVICE_OFLAG_OPEN))
@@ -463,7 +476,15 @@ static rt_err_t _interface_handler(ufunction_t func, ureq_t setup)
         _cdc_get_line_coding(func->device, setup);
         break;
     case CDC_SET_CONTROL_LINE_STATE:
+#ifdef RT_VCOM_IGNORE_DTR
+        /* Only honour DTR assert; do not tear the link down when DTR is absent */
+        if ((setup->wValue & 0x01) > 0)
+        {
+            data->connected = RT_TRUE;
+        }
+#else
         data->connected = (setup->wValue & 0x01) > 0?RT_TRUE:RT_FALSE;
+#endif
         RT_DEBUG_LOG(RT_DEBUG_USB, ("vcom state:%d \n", data->connected));
         dcd_ep0_send_status(func->device->dcd);
         break;
@@ -495,6 +516,10 @@ static rt_err_t _function_enable(ufunction_t func)
     _vcom_reset_state(func);
 
     data = (struct vcom*)func->user_data;
+#ifdef RT_VCOM_IGNORE_DTR
+    /* USB configuration done: consider the virtual port connected */
+    data->connected = RT_TRUE;
+#endif
     data->ep_out->buffer = rt_malloc(CDC_RX_BUFSIZE);
     RT_ASSERT(data->ep_out->buffer != RT_NULL);
 

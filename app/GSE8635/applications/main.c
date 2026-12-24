@@ -19,28 +19,7 @@
 int main(void)
 {
 
-    rt_thread_mdelay(2000);
-
-//    rt_device_t dev = rt_device_find("vcom");
-//    rt_device_open(dev, RT_DEVICE_OFLAG_RDWR | RT_DEVICE_FLAG_INT_RX);
-//    while (1) {
-//        rt_device_write(dev, 0, "vcom test\r\n", 11);
-//        rt_thread_mdelay(1000);
-//    }
-
-    rt_console_set_device("vcom");
-
-    finsh_set_device("vcom");
-
-
-    rt_thread_mdelay(1000);
-    int count = 1;
-
-    while (count++)
-    {
-        LOG_D("Hello RT-Thread!");
-        rt_thread_mdelay(1000);
-    }
+    LOG_D("Hello RT-Thread!");
 
     return RT_EOK;
 }

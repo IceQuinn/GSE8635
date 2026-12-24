@@ -62,7 +62,7 @@
   *         - apb1clk             = 120000000
   *         - apb2div             = 2
   *         - apb2clk             = 120000000
-  *         - pll_mult            = 30
+  *         - pll_mult            = 20
   *         - pll_range           = GT72MHZ (greater than 72 mhz)
   * @param  none
   * @retval none
@@ -97,7 +97,7 @@ void wk_system_clock_config(void)
   }
 
   /* config pll clock resource */
-  crm_pll_config(CRM_PLL_SOURCE_HEXT, CRM_PLL_MULT_30, CRM_PLL_OUTPUT_RANGE_GT72MHZ);
+  crm_pll_config(CRM_PLL_SOURCE_HEXT, CRM_PLL_MULT_20, CRM_PLL_OUTPUT_RANGE_GT72MHZ);
 
   /* enable pll */
   crm_clock_source_enable(CRM_CLOCK_SOURCE_PLL, TRUE);
@@ -164,12 +164,6 @@ void wk_periph_clock_config(void)
 
   /* enable adc3 periph clock */
   crm_periph_clock_enable(CRM_ADC3_PERIPH_CLOCK, TRUE);
-
-  /* enable acc periph clock */
-  crm_periph_clock_enable(CRM_ACC_PERIPH_CLOCK, TRUE);
-
-  /* enable usb periph clock */
-  crm_periph_clock_enable(CRM_USB_PERIPH_CLOCK, TRUE);
 }
 
 /**

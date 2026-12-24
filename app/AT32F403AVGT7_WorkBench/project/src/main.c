@@ -14,11 +14,9 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "at32f403a_407_wk_config.h"
-#include "wk_acc.h"
 #include "wk_adc.h"
 #include "wk_debug.h"
 #include "wk_tmr.h"
-#include "wk_usbfs.h"
 #include "wk_dma.h"
 #include "wk_system.h"
 
@@ -217,12 +215,6 @@ int main(void)
 
   /* init tmr1 function. */
   wk_tmr1_init();
-
-  /* init acc function. */
-  wk_acc_init();
-
-  /* init usbfs function. */
-  wk_usbfs_init();
 
   /* add user code begin 2 */
 

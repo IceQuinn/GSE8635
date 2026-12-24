@@ -8,11 +8,6 @@
         <MCUName>AT32F403AVGT7</MCUName>
         <MCUPackage>LQFP100</MCUPackage>
     </MCUInfo>
-    <ACC>
-        <Mode>
-            <ModeSub name="ACC_State" value="TRUE"/>
-        </Mode>
-    </ACC>
     <ADC1>
         <Mode>
             <ModeSub name="IN0" value="TRUE"/>
@@ -90,11 +85,6 @@
             <ParametersSub name="Primary_TMR_output" value="TMR_PRIMARY_SEL_OVERFLOW"/>
         </Parameters>
     </TMR1>
-    <USBFS>
-        <Mode>
-            <ModeSub name="Device" value="TRUE"/>
-        </Mode>
-    </USBFS>
     <DMA>
         <ADC1_ADC2>
             <ParametersSub name="Instance" value="DMA1_Channel1"/>
@@ -116,19 +106,15 @@
         <TMR1_OVF_TMR10_IRQHandler>0;0;0;0;0;0</TMR1_OVF_TMR10_IRQHandler>
         <TMR1_TRG_HALL_TMR11_IRQHandler>0;0;0;0;0;0</TMR1_TRG_HALL_TMR11_IRQHandler>
         <TMR1_CH_IRQHandler>0;0;0;0;0;0</TMR1_CH_IRQHandler>
-        <USBFSWakeUp_IRQHandler>0;0;0;0;0;0</USBFSWakeUp_IRQHandler>
         <ADC3_IRQHandler>0;0;0;0;0;0</ADC3_IRQHandler>
-        <ACC_IRQHandler>0;0;0;0;0;0</ACC_IRQHandler>
-        <USBFS_MAPH_IRQHandler>0;0;0;0;0;0</USBFS_MAPH_IRQHandler>
-        <USBFS_MAPL_IRQHandler>0;0;0;0;0;0</USBFS_MAPL_IRQHandler>
     </NVIC>
     <ClockConfiguration>
         <rtcsel>0</rtcsel>
-        <hext>8.000000</hext>
+        <hext>12.000000</hext>
         <hextdiv>2</hextdiv>
         <pllhextdiv>0</pllhextdiv>
         <pllrcs>0</pllrcs>
-        <pllmult>30</pllmult>
+        <pllmult>20</pllmult>
         <sclkselect>1</sclkselect>
         <ahbdiv>1</ahbdiv>
         <apb1div>2</apb1div>
@@ -150,8 +136,6 @@
         <PinSub pinname="PA1" signalname="ADC1_IN1" signaltype="2"/>
         <PinSub pinname="PA4" signalname="ADC2_IN4" signaltype="2"/>
         <PinSub pinname="PA5" signalname="ADC2_IN5" signaltype="2"/>
-        <PinSub pinname="PA11" signalname="USBFS_D-" signaltype="2"/>
-        <PinSub pinname="PA12" signalname="USBFS_D+" signaltype="2"/>
         <PinSub pinname="PA13" signalname="DEBUG_JTMS_SWDIO" signaltype="2"/>
         <PinSub pinname="PA14" signalname="DEBUG_JTCK_SWCLK" signaltype="2"/>
     </PINInfo>
@@ -183,7 +167,5 @@
         <RankSub RankNum="14" FixPosFlag="FALSE" FuncName="wk_dma1_channel1_init" InstanceName="DMA1_Channel1" CodeSection="dma1_channel1_init" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="15" FixPosFlag="FALSE" FuncName="wk_dma1_channel2_init" InstanceName="DMA1_Channel2" CodeSection="dma1_channel2_init" MainDoNotCallFlag="FALSE"/>
         <RankSub RankNum="56" FixPosFlag="FALSE" FuncName="wk_tmr1_init" InstanceName="TMR1" CodeSection="tmr1 function" MainDoNotCallFlag="FALSE"/>
-        <RankSub RankNum="70" FixPosFlag="FALSE" FuncName="wk_acc_init" InstanceName="ACC" CodeSection="acc function" MainDoNotCallFlag="FALSE"/>
-        <RankSub RankNum="71" FixPosFlag="FALSE" FuncName="wk_usbfs_init" InstanceName="USBFS" CodeSection="usbfs function" MainDoNotCallFlag="FALSE"/>
     </FunctionRankInfo>
 </Root>

@@ -96,7 +96,15 @@
         </ADC3>
     </DMA>
     <NVIC>
-        <SysTick_Handler>1;15;0;0;0;1</SysTick_Handler>
+        <NMI_Handler>1;0;0;0;0;0</NMI_Handler>
+        <HardFault_Handler>1;0;0;0;0;0</HardFault_Handler>
+        <MemManage_Handler>1;0;0;0;0;0</MemManage_Handler>
+        <BusFault_Handler>1;0;0;0;0;0</BusFault_Handler>
+        <UsageFault_Handler>1;0;0;0;0;0</UsageFault_Handler>
+        <SVC_Handler>1;0;0;0;0;0</SVC_Handler>
+        <DebugMon_Handler>1;0;0;0;0;0</DebugMon_Handler>
+        <PendSV_Handler>1;0;0;0;0;0</PendSV_Handler>
+        <SysTick_Handler>1;15;0;0;0;0</SysTick_Handler>
         <FLASH_IRQHandler>0;0;0;0;0;0</FLASH_IRQHandler>
         <CRM_IRQHandler>0;0;0;0;0;0</CRM_IRQHandler>
         <DMA1_Channel1_IRQHandler>1;0;0;0;0;1</DMA1_Channel1_IRQHandler>

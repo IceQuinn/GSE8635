@@ -14,10 +14,11 @@
 #define DBG_LVL DBG_LOG
 #include <rtdbg.h>
 
-#include <finsh.h>
+#include "main_wk_init.h"
 
 int main(void)
 {
+    main_wk_init();
 
     LOG_D("Hello RT-Thread!");
 

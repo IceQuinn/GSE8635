@@ -14,6 +14,7 @@
 #include "sys.h"
 
 #include "wk_tmr.h"
+#include "meas_calc.h"
 
 
 uint32_t Tick_Meas_Read_Buf[1000];
@@ -23,10 +24,12 @@ struct HW_Tick_Str HW_Tick_Meas_Read = {
         .tick_max = countof(Tick_Meas_Read_Buf),
 };
 
-void meas_calc_once(void)
+
+uint16_t sample_temp_buf[6] = {0};
+void meas_calc(void)
 {
     hardware_tick_detal_cal(&HW_Tick_Meas_Read);
-
+    meas_calc_once(sample_temp_buf);        /* 6 点写入 64 点滚动缓存 */
 }
 
 /* 事件控制块 */
@@ -34,7 +37,7 @@ static struct rt_event meas_event;
 rt_uint32_t meas_e_flg;
 
 
-uint16_t sample_temp_buf[6] = {0};
+
 void meas_send_calc_once(uint16_t * p_buf)
 {
     rt_memcpy(sample_temp_buf, p_buf, sizeof(sample_temp_buf));
@@ -54,7 +57,7 @@ void main_meas_entry(void *parameter)
         rt_event_recv(&meas_event, (MEAS_FLG_CALC_ONCE), RT_EVENT_FLAG_OR | RT_EVENT_FLAG_CLEAR, RT_WAITING_FOREVER, &meas_e_flg);
 
         if(meas_e_flg & MEAS_FLG_CALC_ONCE){
-            meas_calc_once();
+            meas_calc();
         }
     }
 

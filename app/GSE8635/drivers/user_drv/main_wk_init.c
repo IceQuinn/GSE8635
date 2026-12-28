@@ -68,10 +68,14 @@ void adc12_dma1_usr_cb(void)
     adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN10 (PC0) */
     adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN11 (PC1) */
 
+    extern void meas_send_calc_once(uint16_t * p_buf);
+    meas_send_calc_once(adc_once_temp.sample_buf);
+
     adc1_sample_index++;
     if(adc1_sample_index >= ADC1_SAMPLE_NUM)
     {
-        rt_memcpy(adc1_sample_copy_buf, adc1_sample_buf, sizeof(adc1_sample_buf));
+//        rt_memcpy(adc1_sample_copy_buf, adc1_sample_buf, sizeof(adc1_sample_buf));
+
       adc1_sample_index = 0;
     }
     adc_once_temp.sample_bit_flg = 0;
@@ -99,10 +103,15 @@ void adc3_dma1_usr_cb(void)
     adc1_sample_buf[4][adc1_sample_index] = adc_once_temp.sample_buf[4]; /* ADC3_IN10 (PC0) */
     adc1_sample_buf[5][adc1_sample_index] = adc_once_temp.sample_buf[5]; /* ADC3_IN11 (PC1) */
 
+    extern void meas_send_calc_once(uint16_t * p_buf);
+    meas_send_calc_once(adc_once_temp.sample_buf);
+
     adc1_sample_index++;
     if(adc1_sample_index >= ADC1_SAMPLE_NUM)
     {
-        rt_memcpy(adc1_sample_copy_buf, adc1_sample_buf, sizeof(adc1_sample_buf));
+//        rt_memcpy(adc1_sample_copy_buf, adc1_sample_buf, sizeof(adc1_sample_buf));
+
+
       adc1_sample_index = 0;
     }
     adc_once_temp.sample_bit_flg = 0;
@@ -158,6 +167,6 @@ void main_wk_init(void)
     dma_channel_enable(DMA1_CHANNEL2, TRUE);
 
     /* init tmr1 function. */
-    wk_tmr1_init();
+    // wk_tmr1_init();
 
 }

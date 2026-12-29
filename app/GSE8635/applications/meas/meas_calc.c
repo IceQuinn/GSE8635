@@ -43,3 +43,13 @@ uint8_t meas_get_sample_oldest(void)
 {
     return meas_sample_index;
 }
+
+void meas_get_window(uint8_t ch, uint16_t *out)
+{
+    uint16_t i;
+
+    if (ch >= MEAS_CH_NUM || out == RT_NULL) return;
+    for (i = 0; i < MEAS_SAMPLE_NUM; i++) {
+        out[i] = meas_sample_buf[ch][meas_sample_index + i];
+    }
+}

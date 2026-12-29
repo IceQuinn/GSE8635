@@ -18,12 +18,10 @@ static uint8_t  meas_sample_index;   /* 0..63，下一写入位置 = 当前最�
 
 void meas_calc_once(uint16_t *p_buf)
 {
-    uint16_t ch;
-
     if (p_buf == RT_NULL) return;
     if (meas_sample_index >= MEAS_SAMPLE_NUM) meas_sample_index = 0;
 
-    for (ch = 0; ch < MEAS_CH_NUM; ch++) {
+    for (uint16_t ch = 0; ch < MEAS_CH_NUM; ch++) {
         meas_sample_buf[ch][meas_sample_index]                    = p_buf[ch];
         meas_sample_buf[ch][meas_sample_index + MEAS_SAMPLE_NUM]  = p_buf[ch];
     }
@@ -44,12 +42,9 @@ uint8_t meas_get_sample_oldest(void)
     return meas_sample_index;
 }
 
-void meas_get_window(uint8_t ch, uint16_t *out)
+const uint16_t *meas_get_window(uint8_t ch)
 {
-    uint16_t i;
-
-    if (ch >= MEAS_CH_NUM || out == RT_NULL) return;
-    for (i = 0; i < MEAS_SAMPLE_NUM; i++) {
-        out[i] = meas_sample_buf[ch][meas_sample_index + i];
-    }
+    if (ch >= MEAS_CH_NUM) return RT_NULL;
+    /* 镜像双缓冲保证从最旧点下标起连续 MEAS_SAMPLE_NUM 个点即 最旧->最新 */
+    return &meas_sample_buf[ch][meas_sample_index];
 }
